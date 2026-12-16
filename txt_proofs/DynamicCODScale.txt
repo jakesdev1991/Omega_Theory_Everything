@@ -4,14 +4,15 @@ import Mathlib.Analysis.Real.Sqrt
 # Dynamic Planck Scale Driven by Chain-Overlap Density (COD, `Φ`)
 
 Companion to `DynamicPlanckScale` (density-driven profile). Here the local Planck
-length is parametrised directly by the Chain-Overlap Density `Φ ∈ [0, 1]`, the
-fundamental primitive of Omega Theory:
+length is parametrised by the model's Q-region pair scalar `Φ ∈ [0, 1]` (called
+Chain-Overlap Density in the legacy vocabulary):
 
     ℓ_P(Φ) = ℓ_P0 · √(1 − Φ²)
 
-* `Φ → 0` (pure vacuum, no shared state): the scale stays at its relaxed baseline.
-* `Φ → 1` (bound matter, maximal overlap): the chosen operational scale
-  collapses to zero. This alone does not establish a distance law for regions.
+* `Φ → 0` (the model's vacuum/no-shared-state endpoint): the scale stays at its
+  relaxed baseline.
+* `Φ → 1` (the model's maximal-overlap endpoint): the chosen operational scale
+  goes to zero. This alone does not establish a distance law for regions.
 
 ## Proven results
 1. `dynamicPlanckCOD_zero` — `ℓ_P(0) = ℓ_P0` (vacuum baseline).
@@ -26,7 +27,15 @@ fundamental primitive of Omega Theory:
 7. `dynamicPlanckCOD_strictAntiOn` — the same fact packaged as `StrictAntiOn` on
    `Set.Icc 0 1`.
 
-## Model assumptions (stated, not derived)
+## Scope and model assumptions (stated, not derived)
+
+The `Φ` here is the existing Q-region pair scalar, not the receiver-specific
+effective-information relation in `CausalInformationalHistory.lean`. This
+module models a chosen scale profile; it does not measure inherited causal
+history, signal availability, discrimination, retention, communication, or
+observer-relative reality. It does not identify this scalar with RCOD for those
+histories.
+
 * The profile `ℓ_P(Φ) = ℓ_P0 · √(1 − Φ²)` is a phenomenological choice, not a
   consequence of the Omega axioms. It is the canonical form adopted in §2.2 of the
   v4.0 technical note and in `Sim3_Dynamic_Scale.py`. It supersedes the earlier

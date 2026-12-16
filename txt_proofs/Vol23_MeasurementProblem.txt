@@ -2,15 +2,16 @@ import Mathlib
 import OmegaAxioms
 import OmegaUnifiedFoundation
 
-/-
-  Vol23_MeasurementProblem.lean
-  Machine-checked model: Quantum Decoherence.
+/-!
+# Dephasing and observer-relative outcome records
 
-  Using Omega Protocol:
-  - 0D: Q-Region = quantum state
-  - 1D: Φ = mutual information between system and environment
-  - Decoherence = Φ → 0 (loss of correlation)
-  - Measurement = collapse to Φ = 1 with apparatus
+The qubit section below proves properties of a chosen dephasing channel. It does
+not solve the measurement problem, derive objective collapse, or make collapse
+depend on consciousness. The separate `CausalInformationalHistory` model
+formalizes a proposed observer-relative rule: an outcome difference enters a
+perspective only if it is available, distinguished, retained, and communicable.
+This semantic layer is not derived from the dephasing map or from the QRegion
+scalar `Φ`.
 -/
 
 namespace OmegaProtocol.Vol23
@@ -78,6 +79,20 @@ theorem bridge_decoherence_phi_nonneg (ρ : DensityMatrix) :
 theorem bridge_decoherence_preserves_normalization (ρ : DensityMatrix) :
   Trace (Decohere ρ) = Trace ρ := by
   exact bridge_decoherence_trace_preserving ρ
+
+/-! ## Observer-relative acquisition (separate semantic model)
+
+The next two statements are re-exports of the signal-processing toy case in
+`CausalInformationalHistory.lean`. They do not follow from the qubit dephasing
+channel above. -/
+
+theorem descendant_inherits_history_without_effective_outcome_connection :
+    CausalInformation.Example.descendant_has_causal_inheritance_without_effective_outcome_connection :=
+  CausalInformation.Example.descendant_has_causal_inheritance_without_effective_outcome_connection
+
+theorem alien_acquires_archive_record_without_inherited_lineage :
+    CausalInformation.Example.alien_has_records_without_inherited_lineage :=
+  CausalInformation.Example.alien_has_records_without_inherited_lineage
 
 -- ============================================================
 -- 2x2 DENSITY MATRICES & QUANTUM DEPHASING CHANNELS

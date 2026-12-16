@@ -58,6 +58,9 @@ The immediate research results and limits are documented here:
 - [`docs/research/ENTANGLED_TFIM_BENCHMARK.md`](docs/research/ENTANGLED_TFIM_BENCHMARK.md) — an exact finite-chain diagnostic with positive pairwise negativity; its fitted decay-rate trend also disagrees with the Schwarzschild-required trend.
 - [`docs/research/COVARIANT_COMPLETION_AND_TEST_GATE.md`](docs/research/COVARIANT_COMPLETION_AND_TEST_GATE.md) — separate matter-scalar and gravitational-scalar branches, conditional GR limits, and the empirical-test gate.
 - [`docs/research/GAUSS_BONNET_SCALARIZATION.md`](docs/research/GAUSS_BONNET_SCALARIZATION.md) — a linear scalar–Gauss–Bonnet zero-mode calculation; it is not a nonlinear black-hole solution or Q-region derivation.
+- [`docs/research/CAUSAL_INFORMATIONAL_HISTORY.md`](docs/research/CAUSAL_INFORMATIONAL_HISTORY.md) — the working distinction between causal inheritance, signal availability, observer-side capacity, and perspective-relative manifestation; includes the grandfather/descendant and alien/archive toy cases and their physical limits.
+
+**Working consciousness definition:** the ability to retain and communicate information. The Lean model treats resolution, retention, and communicable output as observer- and signal-specific capabilities. It includes separate examples where decoding succeeds but retention merges outcomes, and where retention preserves them but communication merges them. It does not claim that cognitive capacity causes or prevents physical quantum collapse; its precise scope is documented in the specification above.
 
 The Lean corpus should be read with [`lean_proofs/PROOF_AUDIT.md`](lean_proofs/PROOF_AUDIT.md): kernel checking verifies formal statements under their assumptions, not their physical interpretation or empirical truth.
 
@@ -65,14 +68,15 @@ The Lean corpus should be read with [`lean_proofs/PROOF_AUDIT.md`](lean_proofs/P
 
 ## Formal Verification (Lean 4)
 
-The formal corpus contains a mixture of model definitions, conditional lemmas, and research results; it is not a formal proof of the physical theory as a whole. The build is the source of truth for which individual statements are kernel-checked, and the proof audit explains the limits of that evidence:
+The formal corpus contains a mixture of model definitions, conditional lemmas, and research results; it is not a formal proof of the physical theory as a whole. The build is the source of truth for which individual statements are kernel-checked, and the proof audit explains the limits of that evidence. The observer-relative layer is now a shared foundation imported through `OmegaAxioms.lean`: it separates inherited lineage, signal availability, and perspective-specific decoding/retention/communication. Its grandfather/descendant and alien/archive results are toy semantic models, not proofs of physical collapse behavior. Unrelated volume theorems remain statements of their own models, not observer claims:
 
 ```
 lean_proofs/
 ├── ToE.lean                          # Main entry point
 ├── OmegaAxioms.lean                  # Concrete minimal model and derived lemmas
+├── CausalInformationalHistory.lean   # Lineage, signal access, observer capacities
 ├── OmegaUnifiedFoundation.lean       # Unified foundation
-├── OmegaDimensionalHierarchy.lean    # Dimensional hierarchy
+├── OmegaDimensionalHierarchy.lean    # Scope note; no dimensional hierarchy
 ├── OmegaProtocol.lean                # Cross-volume theorems
 ├── InformationPhysics.lean           # Landauer-Einstein information mass
 ├── DynamicPlanckScale.lean           # density-driven Planck scale
@@ -96,7 +100,7 @@ Companion files for the physics volumes:
 
 ```
 Omega_Theory_Everything/
-├── lean_proofs/              # 69 Lean 4 modules (54 physics volumes + foundations)
+├── lean_proofs/              # 77 Lean 4 modules (54 physics volumes + foundations)
 │   ├── ToE.lean
 │   ├── OmegaAxioms.lean
 │   ├── OmegaUnifiedFoundation.lean

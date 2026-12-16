@@ -1,4 +1,5 @@
 import OmegaAxioms
+import CausalInformationalHistory
 import OmegaUnifiedFoundation
 import OmegaDimensionalHierarchy
 import OmegaProtocol

@@ -514,13 +514,24 @@ theorem integrated_information_positive (S : Vol27.IntegratedSystem)
     0 < Vol27.IntegratedSystem.phi S :=
   Vol27.IntegratedSystem.phi_pos_of_strict_subadditivity S h
 
-/-- IIT "experience" dictionary: strictly integrated systems experience,
-    in the explicitly-scoped sense of `Vol27.IntegratedSystem.Experiences`
-    (a definition inside the model, not a claim about consciousness). -/
-theorem subjective_experience (S : Vol27.IntegratedSystem)
+/-- Retained IIT-style toy dictionary: strict integration satisfies the
+    model's `IITToyExperience` predicate. This is not Omega Theory's
+    retention-and-communication definition of consciousness. -/
+theorem iit_toy_experience_dictionary (S : Vol27.IntegratedSystem)
     (h : S.H_AB < S.H_A + S.H_B) :
-    Vol27.IntegratedSystem.Experiences S :=
-  Vol27.IntegratedSystem.experiences_of_strict_integration S h
+    Vol27.IntegratedSystem.IITToyExperience S :=
+  Vol27.IntegratedSystem.iit_toy_experience_of_strict_integration S h
+
+/-- Omega Theory's current consciousness criterion is a capability to retain
+    and communicate at least one information difference. The observer-relative
+    premise is explicit; it is not derived from integrated information. -/
+theorem consciousness_capacity_of_manifested_difference
+    {Signal Decoded Memory Message : Type}
+    (P : CausalInformation.Perspective Signal Decoded Memory Message)
+    {left right : Signal} (hne : left ≠ right)
+    (h : P.manifestsDifference left right) : P.consciousnessCapacity :=
+  CausalInformation.Perspective.consciousnessCapacity_of_manifestsDifference
+    P hne h
 
 /-- Consistency bridge (protocol core): in the concrete Q-region model the
     integrated-information and informational-impedance names denote the same
@@ -793,11 +804,18 @@ theorem cross_vol22_vol25_er_epr_bh_info (s_final : Vol25.BHState) (h_evaporated
   Vol25.RadiationEntropy s_final = 0 := by
   exact Vol25.page_curve_endpoint s_final h_evaporated
 
-theorem cross_vol27_vol49_consciousness_qrf (R₁ R₂ : QRegion) : Vol27.IntegratedInformation R₁ R₂ ≥ 0 := by
+/-- Structural bridge only: the legacy pair-level integrated-information
+    scalar is nonnegative. This has no implication for consciousness or
+    observer-relative quantum-reference-frame semantics. -/
+theorem bridge_vol27_integrated_information_nonneg
+    (R₁ R₂ : QRegion) : Vol27.IntegratedInformation R₁ R₂ ≥ 0 := by
   exact Vol27.integrated_info_nonneg R₁ R₂
 
-theorem cross_vol49_all_observer_dependent (A : Vol49.ReferenceFrame) (ψ : StateSpace) :
-  Vol49.FrameTransform A A ψ = ψ := by
+/-- A reference frame transformed to itself acts as the identity. This local
+    phase-model fact is not a general observer-dependence theorem. -/
+theorem bridge_vol49_frame_self_identity
+    (A : Vol49.ReferenceFrame) (ψ : StateSpace) :
+    Vol49.FrameTransform A A ψ = ψ := by
   exact Vol49.frame_self_identity A ψ
 
 /-- Consistency bridge (protocol core): the von Neumann entropy is nonnegative.

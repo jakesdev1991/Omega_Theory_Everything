@@ -12,8 +12,10 @@ import OmegaUnifiedFoundation
     monotonicity are proven.
   * Energy capture is `luminosity * fraction`; the capture-bounding law
     (fraction ≤ 1 ⇒ capture ≤ luminosity) is proven over ℝ.
-  * Omega-Protocol mapping: stars = Q-regions (0D), energy extraction = Φ
-    (1D), orbital distance = Ω-metric (2D).
+  * The former domain-to-0D–4D correspondences are not formalized or used
+    by the theorems in this module. In particular, this file establishes no
+    observer-relative causal-history, effective-information, COD, or RCOD
+    interpretation.
 -/
 
 namespace OmegaProtocol.Vol42

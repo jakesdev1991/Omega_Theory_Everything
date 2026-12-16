@@ -1,4 +1,5 @@
 import OmegaAxioms
+import CausalInformationalHistory
 import OmegaUnifiedFoundation
 import OmegaDimensionalHierarchy
 import OmegaProtocol
@@ -71,3 +72,5 @@ import RadialMetric
 import LogCorrelationMetric
 import ProofRegression
 import RadialDilation
+import SGBZeroMode
+import QRegionCoupling

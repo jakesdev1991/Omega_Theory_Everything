@@ -17,8 +17,10 @@ import OmegaUnifiedFoundation
     ratio threshold, and a fully verified activator-inhibitor witness
     are proven below. This is textbook linear-stability algebra in a
     stated model, not a PDE derivation of pattern formation.
-  * Omega-Protocol mapping: cells = Q-regions (0D), chemical gradients
-    = Φ (1D), spatial pattern distance = Ω-metric (2D).
+  * The former domain-to-0D–4D correspondences are not formalized or used
+    by the theorems in this module. In particular, this file establishes no
+    observer-relative causal-history, effective-information, COD, or RCOD
+    interpretation.
 -/
 
 namespace OmegaProtocol.Vol37

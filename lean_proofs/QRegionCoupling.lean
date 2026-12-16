@@ -3,24 +3,23 @@ import OmegaAxioms
 import DynamicCODScale
 
 /-!
-# Q-region → scalar-Gauss-Bonnet coupling derivation (attempt 1)
+# Q-region overlap to scalar-Gauss-Bonnet coupling (ansatz)
 
-Bridge from the Q-region overlap density `Φ` and mutual information `I`
-(OmegaAxioms) to the SGB coupling `η` of GAUSS_BONNET_SCALARIZATION.
+This module makes one additional constitutive choice: `etaFromPhi` is defined
+as the square of the selected `DynamicCODScale` profile. The resulting
+closed-form and bound theorems are algebraic consequences of that choice.
 
-Chain of identities (all definitions from OmegaAxioms / DynamicCODScale):
+Context from other modules: the existing Q-region pair scalar `Φ`, mutual
+information, and chosen Planck profile are defined in `OmegaAxioms.lean` and
+`DynamicCODScale.lean`. The proposed curvature scaling `𝒢 ∼ 1/ℓ_P⁴` is not
+formalized here, and this module does not derive a scalar-Gauss-Bonnet field
+equation, a zero mode, or a physical threshold. `thresholdOverlap` is only an
+algebraic inversion of the chosen profile for a supplied threshold parameter.
 
-1. Pair overlap:      Φ R₁ R₂ = min d₁ d₂ (distinct), 1 (self)
-2. Mutual information: I R₁ R₂ = Φ(1-Φ)·(S₁+S₂)/2
-3. Planck factor:      ℓ_P(Φ) = ℓ_P0·√(1-Φ²)   [canonicalCODEnv: ℓ_P0 = 1]
-4. Curvature scale:    𝒢 ~ 1/ℓ_P⁴ evaluated at the pair overlap
-5. Coupling ansatz:    η = ℓ_P(Φ)²  (dimensionally length², matching η = f''(0)/Z₀)
-
-Result: η(Φ) = ℓ_P0²·(1-Φ²), and at the horizon of a mass-M black hole the
-dimensionless ratio is η/M² = (ℓ_P0/M)²·(1-Φ²).
-
-The derivation is *defined*, not derived from dynamics: step 5 is the single
-unproven identification. Everything above it is machine-checked.
+The `Φ` in this module is the existing Q-region pair scalar. It is not an
+observer's perspective-specific effective-information relation, inherited
+causal history, or an operational COD/RCOD measure for those histories; no
+bridge to `CausalInformationalHistory.lean` is established here.
 -/
 
 open OmegaProtocol
@@ -100,9 +99,10 @@ theorem etaPair_self (env : DynamicCODScale.CODEnvironment) (R : QRegion) :
 noncomputable def etaOverM2 (env : DynamicCODScale.CODEnvironment) (M : ℝ) (φ : ℝ) : ℝ :=
   etaFromPhi env φ / M ^ 2
 
-/-- The threshold λ₁ ≈ 0.7256092 from GAUSS_BONNET_SCALARIZATION corresponds to
-    the overlap Φ* satisfying ℓ_P0²(1-Φ*²)/M² = λ₁, i.e. Φ* = √(1 - λ₁ M²/ℓ_P0²).
-    This is a *prediction of the required overlap*, not a derivation of M. -/
+/-- Algebraic inversion of the chosen η/M² profile for an externally supplied
+    parameter `lam₁`. A numerical value from the separate scalarization study
+    does not become a physical prediction here: this file proves no connection
+    between that study's threshold and observer-relative COD/RCOD. -/
 noncomputable def thresholdOverlap (env : DynamicCODScale.CODEnvironment) (M lam₁ : ℝ) : ℝ :=
   Real.sqrt (1 - lam₁ * M ^ 2 / env.lP0 ^ 2)
 

@@ -6,11 +6,10 @@ import OmegaUnifiedFoundation
   Vol22_EREqualsEPR.lean
   Machine-checked model: ER = EPR conjecture structure.
 
-  Using Omega Protocol: 
-  - 1D: Φ = mutual information (Chain Overlap Density)
-  - 2D: Ω-Metric gives geometric distance from correlation deficit
-  - ER Bridge = region with Φ ≈ 1 (perfect consensus)
-  - EPR Entanglement = high Φ
+  * The former domain-to-0D–4D correspondences are not formalized or used
+    by the theorems in this module. In particular, this file establishes no
+    observer-relative causal-history, effective-information, COD, or RCOD
+    interpretation.
 -/
 
 namespace OmegaProtocol.Vol22

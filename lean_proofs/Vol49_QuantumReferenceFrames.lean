@@ -6,8 +6,11 @@ import OmegaUnifiedFoundation
 
 A small nontrivial coordinate model: frames are complex phases of norm one and
 changes of frame act by the ratio of phases. These transformations are unitary
-on the legacy one-dimensional complex state space. This is not a theory of
-relational observers or general quantum reference frames.
+on the legacy one-dimensional complex state space. The separate
+`CausalInformationalHistory` foundation now formalizes an abstract
+observer-capacity pipeline, but this file remains a phase-transformation toy:
+it does not model relational quantum reference frames, Wigner's friend, or
+physical collapse.
 -/
 namespace OmegaProtocol.Vol49
 open OmegaProtocol

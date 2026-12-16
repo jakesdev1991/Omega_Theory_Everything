@@ -2,24 +2,51 @@ import Mathlib
 import OmegaAxioms
 import OmegaUnifiedFoundation
 
-/-
-  Vol27_Consciousness.lean
-  Machine-checked model: Integrated Information Theory.
+/-!
+# Retention/communication and the integrated-information toy model
 
-  Using Omega Protocol:
-  - 4D: RCOD Asymmetry Tensor = Integrated Information Φ (Tononi)
-  - Forward flux = sensory input processing
-  - Reverse flux = predictive coding / top-down
-  - Asymmetry = consciousness = Φ (not to confuse with Chain Overlap Density)
-  - Freeze boundary = unconsciousness (anesthesia, deep sleep)
+Omega Theory's current working definition of consciousness is the ability to
+retain and communicate information. `CausalInformationalHistory.lean`
+formalizes that as observer-relative processing capacity and separates causal
+inheritance, signal availability, discrimination, retention, and communication.
+
+This file retains a small integrated-information (IIT-style) arithmetic model
+for comparison only. Its entropy deficit and `asymmetryTensor` are not COD/RCOD
+for causal histories, are not identified with consciousness, and do not model
+measurement collapse or observer-relative reality. The legacy IIT predicate
+below remains explicitly a toy-model dictionary, not Omega Theory's definition.
 -/
 
 namespace OmegaProtocol.Vol27
 open OmegaProtocol
 
-/-- Integrated Information Φ (Tononi) = RCOD Asymmetry -/
+/-- A legacy pair-level scalar retained for comparison with IIT-style
+integrated-information toy models. It is not an operational RCOD measure and
+is not Omega Theory's consciousness predicate. -/
 noncomputable def IntegratedInformation (R₁ R₂ : QRegion) : ℝ :=
   |asymmetryTensor R₁ R₂|
+
+/-- Re-export the observer-specific capacity criterion from the causal-history
+foundation: for at least one signal distinction, retention and communication
+must both preserve the difference. -/
+abbrev ConsciousInformationCapacity
+    {Signal : Type} {Decoded : Type} {Memory : Type} {Message : Type}
+    (P : CausalInformation.Perspective Signal Decoded Memory Message) : Prop :=
+  P.consciousnessCapacity
+
+/-- The descendant test case: causal inheritance and availability of both
+records do not imply effective informational connection when the perspective
+cannot resolve the outcome distinction. -/
+theorem descendant_causal_without_effective_outcome_connection :
+    CausalInformation.Example.descendant_has_causal_inheritance_without_effective_outcome_connection :=
+  CausalInformation.Example.descendant_has_causal_inheritance_without_effective_outcome_connection
+
+/-- The limited descendant still has information capacity for a different,
+ordinary distinction; the model's limitation is specific to the subtle
+quantum-outcome records, not a claim of global incapacity. -/
+theorem descendant_retains_and_communicates_other_information :
+    CausalInformation.Example.descendant_still_has_information_capacity :=
+  CausalInformation.Example.descendant_still_has_information_capacity
 
 -- The retired legacy theorems `integrated_information_pos` and
 -- `subjectiveexperience` hypothesized `asymmetryTensor R₁ R₂ ≠ 0`, which
@@ -100,21 +127,23 @@ theorem phi_zero_of_independent (h : S.H_AB = S.H_A + S.H_B) :
   dsimp [phi]
   linarith
 
-/-- IIT dictionary (toy, stated honestly): a system "experiences" exactly
-    when its integrated information is strictly positive. This is a
-    definition within the model, not a claim about physical
-    consciousness. -/
-def Experiences (S : IntegratedSystem) : Prop := 0 < S.phi
+/-- IIT-style toy dictionary only: a system satisfies this predicate exactly
+    when its integrated information is strictly positive. This is not the
+    Omega Theory definition of consciousness, which is stated separately as
+    retention-and-communication capacity. -/
+def IITToyExperience (S : IntegratedSystem) : Prop := 0 < S.phi
 
 /-- Strictly integrated systems (joint entropy strictly below the
     partitioned sum) experience, in the sense of the dictionary above. -/
-theorem experiences_of_strict_integration (h : S.H_AB < S.H_A + S.H_B) :
-    S.Experiences :=
+theorem iit_toy_experience_of_strict_integration (h : S.H_AB < S.H_A + S.H_B) :
+    S.IITToyExperience :=
   phi_pos_of_strict_subadditivity S h
 
-/-- Canonical conscious cortical architecture witness:
-    H_A = 1, H_B = 1, H_AB = 1.2 (sharing 0.8 nats of mutual correlation),
-    with forward rate 2.0 and reverse predictive rate 1.5. -/
+/-- Numerical integrated-system example:
+    H_A = 1, H_B = 1, H_AB = 1.2 (sharing 0.8 units in this model),
+    with forward rate 2.0 and reverse rate 1.5. It carries no observer profile,
+    so it cannot witness consciousness under the separate
+    retention/communication definition. -/
 noncomputable def corticalComplex : IntegratedSystem where
   H_A  := 1
   H_B  := 1

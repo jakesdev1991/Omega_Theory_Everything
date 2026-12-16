@@ -1,3 +1,4 @@
+import CausalInformationalHistory
 import LogCorrelationMetric
 import RadialMetric
 import CBwK_Budget_Pacer
@@ -749,3 +750,32 @@ example (x : ℕ) :
       (OmegaProtocol.Vol53.compile
         (.add (.mul (.const 3) .var) (.const 5))) x [] = [3 * x + 5] :=
   OmegaProtocol.Vol53.compile_correct (.add (.mul (.const 3) .var) (.const 5)) x
+
+/-! Causal inheritance is kept separate from perspective-specific
+information. The descendant counterexample includes signal availability and
+still does not obtain an effective outcome connection; an alien's archive
+acquisition is modeled separately. -/
+
+example : OmegaProtocol.CausalInformation.Example.descendant_equates_outcomes_in_his_perspective :=
+  OmegaProtocol.CausalInformation.Example.descendant_equates_outcomes_in_his_perspective
+
+example : OmegaProtocol.CausalInformation.Example.descendant_has_causal_inheritance_without_effective_outcome_connection :=
+  OmegaProtocol.CausalInformation.Example.descendant_has_causal_inheritance_without_effective_outcome_connection
+
+example : OmegaProtocol.CausalInformation.Example.descendant_still_has_information_capacity :=
+  OmegaProtocol.CausalInformation.Example.descendant_still_has_information_capacity
+
+example : OmegaProtocol.CausalInformation.Example.alien_has_records_without_inherited_lineage :=
+  OmegaProtocol.CausalInformation.Example.alien_has_records_without_inherited_lineage
+
+example : OmegaProtocol.CausalInformation.Example.decoding_does_not_guarantee_retention :=
+  OmegaProtocol.CausalInformation.Example.decoding_does_not_guarantee_retention
+
+example : OmegaProtocol.CausalInformation.Example.retention_does_not_guarantee_communication :=
+  OmegaProtocol.CausalInformation.Example.retention_does_not_guarantee_communication
+
+example : OmegaProtocol.CausalInformation.Example.descendant_outcome_records_via_inherited_route :=
+  OmegaProtocol.CausalInformation.Example.descendant_outcome_records_via_inherited_route
+
+example : OmegaProtocol.CausalInformation.Example.alien_outcome_records_via_archive_route :=
+  OmegaProtocol.CausalInformation.Example.alien_outcome_records_via_archive_route

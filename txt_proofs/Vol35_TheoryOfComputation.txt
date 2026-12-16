@@ -14,8 +14,10 @@ import OmegaUnifiedFoundation
     halting diagonal theorem holds: no enumeration of machines captures
     all halting behavior. This is NOT a Turing-machine model and proves
     no equivalence with any standard machine class.
-  * Omega-Protocol mapping: machine states = Q-regions (0D), tape
-    transitions = Φ (1D), state-space distance = Ω-metric (2D).
+  * The former domain-to-0D–4D correspondences are not formalized or used
+    by the theorems in this module. In particular, this file establishes no
+    observer-relative causal-history, effective-information, COD, or RCOD
+    interpretation.
 -/
 
 namespace OmegaProtocol.Vol35

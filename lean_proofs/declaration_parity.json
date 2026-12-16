@@ -10,6 +10,11 @@
       "declarations": 35,
       "sha256": "80c0283f63b61a1c4502003f9a28b979584bab29c1b368553b998411008d1dc5"
     },
+    "CausalInformationalHistory.lean": {
+      "code_lines": 374,
+      "declarations": 51,
+      "sha256": "6de8b7a529a50e3027a0c258b94a96747c6cc816ffaaca4103c3abda7d45b8d9"
+    },
     "DynamicCODScale.lean": {
       "code_lines": 86,
       "declarations": 16,
@@ -51,9 +56,9 @@
       "sha256": "2d3f27e4e96c73a579b02a9a5cf41418252c2957c9bb46ab6ca01f2945af5c4a"
     },
     "OmegaAxioms.lean": {
-      "code_lines": 658,
+      "code_lines": 659,
       "declarations": 140,
-      "sha256": "f8bcbecebfaa59461185e1d6cf61d679a2f0b73dc99124728637277af0b8276f"
+      "sha256": "e98a8b4f37d3be0f09e5628ab48b54c09f00a73b610e818f375d846719a963fc"
     },
     "OmegaDimensionalHierarchy.lean": {
       "code_lines": 4,
@@ -61,9 +66,9 @@
       "sha256": "65dba4ead6c6ae28aff7f4dd241b9b369d402e17f6012e171466f172de363f42"
     },
     "OmegaProtocol.lean": {
-      "code_lines": 433,
-      "declarations": 126,
-      "sha256": "7c8d294b7e2fce5f0dee49090ac6e68f8077b02af9d34da9fb720869550dac1d"
+      "code_lines": 442,
+      "declarations": 127,
+      "sha256": "856bb2b963995d0ff95333573c3d43bc5f60ea8e2e0b2a4bcc1142fdd9847263"
     },
     "OmegaUnifiedFoundation.lean": {
       "code_lines": 162,
@@ -76,14 +81,19 @@
       "sha256": "11da4f457268a346cc64edcf9df12c4a99c3bbb54c4d3daa4253991a4501b1e7"
     },
     "ProofRegression.lean": {
-      "code_lines": 538,
+      "code_lines": 555,
       "declarations": 4,
-      "sha256": "42ff317ff59c356df0d7f5d3b7c093c2cba147a54be9eb8cd5e208b4610e1af9"
+      "sha256": "76772ec2bad6705cf953e8005cdde4e55e57e7c39b6295babce8bf9949b8d57a"
     },
     "QRegionChannel.lean": {
       "code_lines": 109,
       "declarations": 22,
       "sha256": "df2864fba3bac1ac61dc45739f268971eaf2136453aa0f9f26bacc31ede16580"
+    },
+    "QRegionCoupling.lean": {
+      "code_lines": 87,
+      "declarations": 15,
+      "sha256": "04bcd6df91fe16aaecad3d454e009e9ff81c713fa545d2343ef43c5e14c5b1c6"
     },
     "RadialDilation.lean": {
       "code_lines": 174,
@@ -95,10 +105,15 @@
       "declarations": 17,
       "sha256": "0e64f4bdd216ba27513ba9458de166a666980d29b229f44c04ec621adece3449"
     },
+    "SGBZeroMode.lean": {
+      "code_lines": 36,
+      "declarations": 9,
+      "sha256": "67e501843c0ecb4e1ce2abbd1a4b1a062c21ed1a137eee8c9af02fbed5b085f9"
+    },
     "ToE.lean": {
-      "code_lines": 73,
+      "code_lines": 76,
       "declarations": 0,
-      "sha256": "a47de2a5237e1645fe6fb72970d31c3e561dc8aa52a7b64827fd6c68e668afbe"
+      "sha256": "e4801d5e1bb00baf3ba9839a4c6579c27b7b1003c88ced216f74cc3622aea8ea"
     },
     "Vol01_ClassicalMechanics.lean": {
       "code_lines": 194,
@@ -211,9 +226,9 @@
       "sha256": "6d34f48acea81911566a883bd5d38f2a3e6e8045beb205b3cdd4191d5e8fe4aa"
     },
     "Vol23_MeasurementProblem.lean": {
-      "code_lines": 98,
-      "declarations": 23,
-      "sha256": "d7859c8c1f8b02174a2699893b899e7cddeb062a64f9fba26cc99e3d4b1ea835"
+      "code_lines": 104,
+      "declarations": 25,
+      "sha256": "a92ba65e8fbe73190845350472ed58f6b9e0fedad0cdeaf83eca63122702ace9"
     },
     "Vol24_NonLocality.lean": {
       "code_lines": 104,
@@ -231,9 +246,9 @@
       "sha256": "f322978bc2d84ae784b3e33bddf33878880b43d1f69df375150aa3818a0388dd"
     },
     "Vol27_Consciousness.lean": {
-      "code_lines": 60,
-      "declarations": 15,
-      "sha256": "7218f080756ccf4383a793674eb5395d696d85195a4780521cfd3701e3cb1e60"
+      "code_lines": 70,
+      "declarations": 18,
+      "sha256": "2e3f6744f0af183a4954c4834f6459d3771b517758a7a4ca337a36b860e6ff8f"
     },
     "Vol28_EvolutionaryAlgorithms.lean": {
       "code_lines": 48,
@@ -276,9 +291,9 @@
       "sha256": "05b57ef3fd29f1dacf3af369bd37a3361c331f56c397c20acc96e9ae5f853cc7"
     },
     "Vol36_ToposTheory.lean": {
-      "code_lines": 284,
-      "declarations": 47,
-      "sha256": "ddcfde47847f1d867e58e5d017fe51e04e2bae7843b0d129b09c582d26339816"
+      "code_lines": 282,
+      "declarations": 46,
+      "sha256": "69e3b651e68246113edf669eb901fcbebb9cc3864e44451d33ec5abd4278d0dc"
     },
     "Vol37_Morphogenesis.lean": {
       "code_lines": 89,
@@ -371,9 +386,9 @@
       "sha256": "d1980386920266028639c9bceea72f0fd0f2aeb90b0f8f2ca52e53a7d215d75e"
     },
     "lakefile.lean": {
-      "code_lines": 83,
+      "code_lines": 86,
       "declarations": 0,
-      "sha256": "977dc1108c235ac0765cf3573e17ce1936f5eb3ae31562e86d979dbfeed3afaf"
+      "sha256": "0ab7430319ed0f9eb3e728dd55a547f01ff64fa2997256e3464b6b013fd3106b"
     }
   },
   "version": 1

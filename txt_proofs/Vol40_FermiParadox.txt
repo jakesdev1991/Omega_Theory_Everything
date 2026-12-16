@@ -11,8 +11,10 @@ import OmegaUnifiedFoundation
     (`true`) or lethal (`false`). The "Great Filter" is any lethal stage.
   * The Drake expectation is modeled as a plain product of natural-number
     factors; its monotonicity and zero-silence laws are proven, not assumed.
-  * Omega-Protocol mapping: civilizations = Q-regions (0D), communication =
-    Φ (1D), interstellar distance = Ω-metric (2D).
+  * The former domain-to-0D–4D correspondences are not formalized or used
+    by the theorems in this module. In particular, this file establishes no
+    observer-relative causal-history, effective-information, COD, or RCOD
+    interpretation.
 -/
 
 namespace OmegaProtocol.Vol40

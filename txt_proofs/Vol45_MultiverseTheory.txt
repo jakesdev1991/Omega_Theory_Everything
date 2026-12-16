@@ -13,7 +13,15 @@ import OmegaUnifiedFoundation
     branching strictly increases generation depth, and that the branch weight
     `2^depth` doubles at every generation — the measure problem's
     exponential proliferation, in toy form.
-  * Omega-Protocol mapping: universes = Q-regions (0D), branching = Φ (1D).
+  * The former domain-to-0D–4D correspondences are not formalized or used
+    by the theorems in this module. In particular, this file establishes no
+    observer-relative causal-history, effective-information, COD, or RCOD
+    interpretation.
+
+This binary-tree toy proves branch distinction and measure splitting only. A
+distinct branch label is not, without a perspective-capability model, a result
+about which outcomes manifest in any observer's reality. See
+`CausalInformationalHistory.lean` for the separate semantic proposal.
 -/
 
 namespace OmegaProtocol.Vol45

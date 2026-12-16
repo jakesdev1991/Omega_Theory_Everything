@@ -12,8 +12,10 @@ import OmegaUnifiedFoundation
     self-links are proven from those axioms.
   * Interstellar travel time is `distance / speed`; its monotonicity in
     distance is proven over ℝ.
-  * Omega-Protocol mapping: stars = Q-regions (0D), communication = Φ (1D),
-    distance = Ω-metric (2D).
+  * The former domain-to-0D–4D correspondences are not formalized or used
+    by the theorems in this module. In particular, this file establishes no
+    observer-relative causal-history, effective-information, COD, or RCOD
+    interpretation.
 -/
 
 namespace OmegaProtocol.Vol43

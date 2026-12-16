@@ -11,6 +11,21 @@ vacuous in its chosen model.
 See [PROOF_AUDIT.md](PROOF_AUDIT.md) for the source-review inventory, outstanding
 limitations, and compiler-validation results.
 
+**Observer-relative foundation update (2026-12-16).** This branch adds
+`CausalInformationalHistory.lean`, an abstract model separating causal
+inheritance, route-tagged signal availability, perspective-specific
+discrimination, retention, and communication. Route tags distinguish the
+grandfather/descendant and alien/archive toy cases but are not physical paths
+or transmission dynamics. The file also includes distinct examples where
+decoding fails to survive retention and where retention fails to survive
+communication. It is imported transitively through `OmegaAxioms.lean` by the
+volume corpus. It does not derive a physical collapse law. The new and changed
+Lean declarations have **not been kernel-compiled in this workspace**: Lean/Lake
+are absent locally and the release-asset host is inaccessible here. PR #194's
+Lean CI also stopped at the Python source-audit preflight before invoking Lake;
+the current source gates pass locally, but `lake build ToE` and the expanded
+kernel-target gate remain required before claiming verification.
+
 **Integrated CI status (2026-10-12):** the thirteenth pass (PR #77) and the
 claim-tightening passes (PR #78, PR #79) are merged into `main`. `lake build ToE`
 and the transitive kernel-axiom gate — **260** selected declarations, zero
@@ -40,9 +55,12 @@ above. Earlier pass-status notes below are historical.
 
 ### Core Foundations
 - `ToE.lean` - Main entry point importing all volumes
-- `OmegaAxioms.lean` - Concrete singleton/zero-information legacy model
+- `OmegaAxioms.lean` - Concrete QRegion model and structural consistency results
+- `CausalInformationalHistory.lean` - Causal lineage, route-tagged signal
+  availability, observer capacity, and perspective-relative toy cases (route
+  tags are not physical paths)
 - `OmegaUnifiedFoundation.lean` - Unified mathematical foundation
-- `OmegaDimensionalHierarchy.lean` - Dimensional hierarchy structure
+- `OmegaDimensionalHierarchy.lean` - Scope note; no dimensional hierarchy is constructed
 - `OmegaProtocol.lean` - Protocol definitions and cross-volume theorems
 - `InformationPhysics.lean` - Landauer–Einstein bridge: information-mass-energy
   equivalence, conservation of total state energy during mass↔information
@@ -55,12 +73,13 @@ above. Earlier pass-status notes below are historical.
   positive information in a positive volume therefore contracts it. The
   profile `ℓ_P(ρ) = ℓ_P0 / √(1 + ρ/ρ₀)` is a stated model assumption, not a
   derivation.
-- `DynamicCODScale.lean` - Dynamic Planck scale driven directly by
-  Chain-Overlap Density `Φ ∈ [0, 1]`: `ℓ_P(Φ) = ℓ_P0 · √(1 − Φ²)`. Proves the
-  vacuum baseline `ℓ_P(0) = ℓ_P0`, the collapse `ℓ_P(1) = 0` at maximal
-  overlap, `0 ≤ ℓ_P(Φ) ≤ ℓ_P0`, that any positive overlap contracts the scale
-  strictly below baseline, and strict monotonicity of the contraction on
-  `[0, 1]`. The profile is a stated model assumption, not a derivation.
+- `DynamicCODScale.lean` - Dynamic Planck scale driven by the existing
+  Q-region pair scalar `Φ ∈ [0, 1]` (legacy Chain-Overlap Density vocabulary):
+  `ℓ_P(Φ) = ℓ_P0 · √(1 − Φ²)`. Proves the model's vacuum baseline
+  `ℓ_P(0) = ℓ_P0`, the maximal-overlap endpoint `ℓ_P(1) = 0`,
+  `0 ≤ ℓ_P(Φ) ≤ ℓ_P0`, contraction for positive overlap, and strict
+  monotonicity on `[0, 1]`. The profile is a stated model assumption, not a
+  derivation or an observer-relative effective-information measure.
 - `RadialMetric.lean` - Macroscopic radial metric in `Φ`: the golden-ratio
   bottleneck of Sim3's disformal causality band, the finite-chain two-factor
   law (proper length is scale × weight per link), and the `Φ`-form
@@ -548,9 +567,11 @@ No gate was weakened; the kernel-audit inventory grew from 142 to
   `InformationNetwork.overlap_one_identifies` and the Vol22 network
   `perfect_overlap_same_entity` theorems under an explicit
   strict-separation law, Vol15 `CosmologicalFluid` acceleration, and the
-  Vol27 `IntegratedSystem` positivity results with an honestly scoped
-  `Experiences` dictionary (`def Experiences S := 0 < S.phi`, a model
-  definition, not a claim about consciousness).
+  Vol27 `IntegratedSystem` positivity results with an explicitly labeled
+  `IITToyExperience` dictionary. The separate Omega working definition of
+  consciousness is retention-and-communication capacity in
+  `CausalInformationalHistory.lean`; neither toy model is a physical collapse
+  derivation.
 - **Vol09 honest ER=EPR dictionary.** The `EPR_Entanglement := False`
   poisoned well is replaced by a two-qubit separability model:
   `BipartiteState`, `IsProduct` (coefficient matrix factors),

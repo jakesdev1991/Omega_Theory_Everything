@@ -5,6 +5,7 @@ import Mathlib.Topology.Instances.Complex
 import Mathlib.Data.Complex.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Real.Pi.Bounds
+import CausalInformationalHistory
 import DynamicCODScale
 
 namespace OmegaProtocol
@@ -57,13 +58,16 @@ affine phase-space observables with the canonical symplectic `commutator`) are
 all genuine non-`Unit` structures.
 
 This is intentionally a model, not a claim that the physical Omega theory has
-been derived.  Theorems depending on a richer physical model must add those
-assumptions as hypotheses rather than hiding them in axioms.  Consequences of
+been derived. Theorems depending on a richer physical model must add those
+assumptions as hypotheses rather than hiding them in axioms. Consequences of
 the degeneracy are proved under the `bridge_*` naming convention (zero-model
-consistency witnesses); no declaration in this file asserts a physical law,
-and the substantive counterparts live in `InformationNetwork` and the
-`dynamicPlanckCOD` development.  Retired names and their replacements are
-recorded in `PROOF_AUDIT.md` (tenth pass).
+consistency witnesses); no declaration in this file asserts a physical law.
+The separate `CausalInformationalHistory` module formalizes a proposed
+distinction between inherited causal history, route-tagged signal availability,
+and observer-side discrimination/retention/communication. Its route tags are
+semantic provenance labels, not physical paths. Neither the QRegion scalar
+`chainOverlapDensity` nor `reverseFlux` is identified with that model.
+Retired names and their replacements are recorded in `PROOF_AUDIT.md`.
 -/
 
 /-- The concrete Hilbert space used by the minimal model: `ℂ`, the
@@ -534,7 +538,11 @@ theorem bridge_mutualInformation_le_max (R₁ R₂ : QRegion) :
 
 /-- The pair chain-overlap density as the ratio of mutual information to joint
     entropy, `I/(S₁+S₂) = Φ(1-Φ)/2` — the entropy-normalized companion of the
-    primitive pair coupling `Φ` that the metric uses directly. -/
+    primitive pair coupling `Φ` that the metric uses directly. This scalar is
+    not a causal-lineage relation, a receiver-capacity model, or an operational
+    COD/RCOD for observer-relative histories; those concepts are separated in
+    `CausalInformationalHistory.lean` and are not derived from this QRegion
+    quantity. -/
 noncomputable def chainOverlapDensity (R₁ R₂ : QRegion) : ℝ :=
   mutualInformation R₁ R₂ / jointEntropy R₁ R₂
 
@@ -890,11 +898,12 @@ theorem discrete_recurrence_iterate {α : Type*} (H : α → α) (x : α) :
 /-- Forward flux across a pair: the model's chain-overlap density. -/
 noncomputable def forwardFlux (R₁ R₂ : QRegion) : ℝ := Φ R₁ R₂
 
-/-- Reverse flux across an ordered pair: the entropy-normalized deficit
-    `(S₂ - I)/S₂`.  With the genuine entropy `S₂ > 0` and mutual information
+/-- The current model's reverse-flux scalar: the entropy-normalized deficit
+    `(S₂ - I)/S₂`. With the genuine entropy `S₂ > 0` and mutual information
     `I` this is a real ratio (no zero-denominator branch), and on a region
-    paired with itself it is `1` (`reverseFlux_self`) and otherwise strictly
-    below `1` (`witness_reverseFlux_eq`). -/
+    paired with itself it is `1` (`reverseFlux_self`). It is not, without a
+    separate operational derivation, a reverse communication channel or the
+    user's proposed reverse-chain information measure (RCOD). -/
 noncomputable def reverseFlux (R₁ R₂ : QRegion) : ℝ :=
   (vonNeumannEntropy R₂ - mutualInformation R₁ R₂) / vonNeumannEntropy R₂
 

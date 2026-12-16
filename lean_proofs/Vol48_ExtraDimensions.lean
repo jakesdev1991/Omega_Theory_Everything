@@ -18,8 +18,10 @@ import OmegaUnifiedFoundation
     duplicate coupling-notion was removed so this module has exactly
     one: the `Compactification` structure fields. `OmegaProtocol.lean`
     now delegates to the parameterized theorems.
-  * Omega-Protocol mapping: branes = Q-regions (0D), bulk fields = Φ
-    (1D), compactification distance = Ω-metric (2D).
+  * The former domain-to-0D–4D correspondences are not formalized or used
+    by the theorems in this module. In particular, this file establishes no
+    observer-relative causal-history, effective-information, COD, or RCOD
+    interpretation.
 -/
 
 namespace OmegaProtocol.Vol48

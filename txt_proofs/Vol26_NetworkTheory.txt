@@ -12,7 +12,11 @@ Their relation follows from the finite graph theorem, not from a definition
 that sets one quantity equal to twice the other.
 
 This is a combinatorial model, not a derivation of social or physical adjacency
-from mutual information. API change: `Graph` is now a bundled finite simple graph.
+from mutual information. Graph adjacency is not, by itself, a communication
+channel or an observer's effective information link; the latter requires the
+separate signal-availability and perspective-capacity conditions in
+`CausalInformationalHistory.lean`. API change: `Graph` is now a bundled finite
+simple graph.
 -/
 namespace OmegaProtocol.Vol26
 open OmegaProtocol

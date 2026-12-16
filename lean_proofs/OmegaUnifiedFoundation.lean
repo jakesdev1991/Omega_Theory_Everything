@@ -33,6 +33,13 @@ algebra commutative, and `OmegaAxioms.every_functional_is_tracial` shows that
 *every* functional on it is a trace — there is no non-tracial functional for a
 non-trivial `Δ` to act on.  A faithful type-`III` model would need a
 higher-dimensional (or infinite-dimensional) carrier.
+
+The imported `CausalInformationalHistory` module supplies a distinct semantic
+interface for causal inheritance, signal availability, perspective-specific
+discrimination, retention, and communication. It is not derived from the
+tracial modular model and makes no objective-collapse claim. Consequently,
+COD/RCOD and the existing quantum toy models are not licensed to stand in for
+an observer's effective informational connection without an explicit bridge.
 -/
 
 -- `StateSpace` is an `abbrev` for `ℂ`, so a `DecidableEq` instance for
