@@ -165,7 +165,30 @@ by analogy. A few nearby toy models have been formally checked — a simple
 model of selection in evolution, a toy model of integrated information,
 and a model of ecosystems — but they check their own small mathematical
 worlds. They do not check the active-shredding story, the metabolic claim,
-or the picture of the mind, and those remain unproven ideas, not results.
+or the Q-Systemic Self narrative.
+
+*(Added 2026-12-16.)* Omega Theory's current working definition of
+consciousness is **the ability to retain and communicate information**.
+Communication need not be spoken language; an information-bearing physical
+structure can preserve and communicate a recoverable difference. A new Lean
+toy model separates an inherited causal history from what a particular
+perspective can distinguish, retain, and communicate. In its descendant
+example, both possible experiment records are available and the descendant is
+in the grandfather's lineage, yet the descendant's limited decoder maps the
+subtle outcomes to the same state. Those outcomes therefore do not enter that
+perspective's informational reality in the model. The descendant can still
+process an ordinary record, so the example is not saying he has no consciousness
+in general. Separate Lean examples also show that decoding may succeed while
+memory loses a distinction, or that memory may retain it while communication
+fails to express it. An alien who later reads an archive is modeled as making
+a new acquisition, not inheriting the grandfather's perspective.
+
+This is a formal semantic model, not proof that a person's cognitive capacity
+changes quantum collapse or prevents physical effects. Existing quantum theory
+does not make that conclusion follow from inability to understand or report a
+record. The model's physical meaning, measurable capability rules, and
+experimental tests remain open; see
+`docs/research/CAUSAL_INFORMATIONAL_HISTORY.md`.
 
 Agent software, token pilots, and economic proposals are separate engineering
 projects. They do not validate the physics.
@@ -177,6 +200,12 @@ projects. They do not validate the physics.
   including model degeneracy and the gap between a theorem and its physical
   interpretation; the adversarial audit is the harsher of the two records, and
   its executive summary is the pre-remediation scoreboard, kept as history.
+- (Added 2026-12-16.) `lean_proofs/CausalInformationalHistory.lean` defines
+  separate relations for inherited lineage, available records, observer-side
+  discrimination, retention, and communication. Its grandfather/descendant
+  and alien/archive examples prove properties of the declared toy model only;
+  they do not establish a physical collapse rule or a physical absence of
+  effects.
 - (Added 2026-10-20.) There is now a plain map, `lean_proofs/PROOF_MAP.md`,
   saying which named Lean results stand behind which claims in the technical
   notes — and, just as important, which claims have *no* Lean result behind

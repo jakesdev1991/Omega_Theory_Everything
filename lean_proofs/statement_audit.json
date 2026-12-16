@@ -8,10 +8,10 @@
     "carried": "true only from data the model carries (structure field, postulate, placeholder or constant definition, definitional restatement, or degenerate instance), so no non-degenerate witness exists; `source` names the declaration that carries it"
   },
   "lexicon": "The candidate census is lexical: a theorem/lemma counts when one of the words in its name (split on _, ., camelCase) is a PHYSICS_TOKENS word in check_statement_audit.py. The lexicon is a floor, not a ceiling.",
-  "reviewed": "2026-10-12",
+  "reviewed": "2026-12-16",
   "carried_cap": 33,
   "counts": {
-    "witness": 73,
+    "witness": 74,
     "conditional": 43,
     "renamed": 14,
     "carried": 33
@@ -744,6 +744,13 @@
       "disposition": "witness",
       "note": "2.0 − 1.5 = 0.5 > 0 on the declared integrated-system witness (Φ = 0.8): a concrete non-degenerate instance.",
       "witness": "corticalComplex"
+    },
+    {
+      "name": "descendant_causal_without_effective_outcome_connection",
+      "file": "Vol27_Consciousness.lean",
+      "disposition": "witness",
+      "note": "The explicit limited-descendant perspective maps both subtle outcome records to one unresolved state; this is a signal-specific toy witness, not a physical collapse result.",
+      "witness": "limitedDescendantPerspective"
     },
     {
       "name": "bridge_vol28_entropy_nonneg",

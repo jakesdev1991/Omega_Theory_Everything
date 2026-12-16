@@ -1,15 +1,16 @@
 <!-- Copyright (c) 2025-2026 Jacob See. Licensed under MIT; see LICENSE. -->
 
-# PROOF_MAP — claim → Lean 4 theorem map (v4.1 catch-up draft, 2026-10-20)
+# PROOF_MAP — claim → Lean 4 theorem map (v4.2 update, 2026-12-16)
 
 This map connects the claims made in the ToE-facing documents
 (Omega_Theory_v4.0_Technical.md, Omega_Theory_v4.0_Radial_Metric.md,
 Omega_Theory_Laymans_Guide.md, README.md) to the Lean 4 statements that
 actually formalise them — or records, explicitly, that no such statement
-exists. It was drafted on 2026-10-20 to close the citation gap found by a
-cross-reference scan: the core ToE documents previously named exactly one
-real theorem identifier, while the Lean corpus contains 923 theorem/lemma
-names across 69 files.
+exists. The base map was drafted on 2026-10-20 to close the citation gap
+found by a cross-reference scan. This 2026-12-16 update adds the causal-
+informational-history model and replaces a misleading Vol27↔Vol49
+consciousness/reference-frame label: the old statements established only a
+nonnegativity fact and a self-frame identity.
 
 **How to read the Status column**
 
@@ -121,6 +122,33 @@ different parametrisations and must not be conflated.
 | Finite-chain length behaviour under the two-factor law | lean_proofs/RadialMetric.lean | `chainLength_mono`, `chainLength_const_scale`, `chainLength_error`, `chainLength_factorization_iff` | Conditional |
 | Areal radius at vacuum / horizon, lapse identity, COD profile matching the lapse | lean_proofs/RadialMetric.lean | `arealRadius_at_vacuum`, `arealRadius_at_horizon`, `lapse_conformal_identity`, `cod_profile_matches_lapse` | Formalised (Identified dictionary) |
 
+### 1.7 Causal informational histories and perspective-relative manifestation
+
+This is the new foundational semantic layer, not a derivation from the Q-region
+scalar model or from quantum dynamics. It formalizes the user's working
+definition of consciousness as the ability to retain and communicate
+information; for a particular distinction, the model also requires that it be
+decoded/differentiated by the perspective. Signal availability now carries an
+explicit semantic route witness; the example's route tags are provenance
+metadata, not physical paths. Availability, inherited lineage, and perspective
+processing remain separate inputs.
+
+| Claim (prose) | Lean file | Theorem(s) | Status |
+|---|---|---|---|
+| A perspective induces an equivalence relation over records with identical decoded, retained, and communicated states | lean_proofs/CausalInformationalHistory.lean | `OmegaProtocol.CausalInformation.Perspective.perspectiveEquivalent_refl`, `OmegaProtocol.CausalInformation.Perspective.perspectiveEquivalent_symm`, `OmegaProtocol.CausalInformation.Perspective.perspectiveEquivalent_trans` | Formalized definition-level property |
+| Retention and communication capacity follows from a manifested signal difference | lean_proofs/CausalInformationalHistory.lean; lean_proofs/OmegaProtocol.lean | `OmegaProtocol.CausalInformation.Perspective.consciousnessCapacity_of_manifestsDifference`, `OmegaProtocol.consciousness_capacity_of_manifested_difference` | Formalized within the stated capability model |
+| Decoding may succeed while retention fails; retention may succeed while communication fails | lean_proofs/CausalInformationalHistory.lean | `OmegaProtocol.CausalInformation.Perspective.retainsDifference_requires_distinction`, `OmegaProtocol.CausalInformation.Perspective.communicatesDifference_requires_retention`, `OmegaProtocol.CausalInformation.Example.decoding_does_not_guarantee_retention`, `OmegaProtocol.CausalInformation.Example.retention_does_not_guarantee_communication` | Separate toy counterexamples for two distinct failure stages |
+| Causal inheritance and availability do not guarantee effective outcome information for the limited descendant | lean_proofs/CausalInformationalHistory.lean | `OmegaProtocol.CausalInformation.Example.descendant_has_causal_inheritance_without_effective_outcome_connection`, `OmegaProtocol.CausalInformation.Example.descendant_equates_outcomes_in_his_perspective` | Formalized toy counterexample; not physical collapse |
+| A later archive acquisition can be effective without inherited lineage | lean_proofs/CausalInformationalHistory.lean | `OmegaProtocol.CausalInformation.Example.alien_has_records_without_inherited_lineage` | Formalized toy model |
+| Available signals carry semantic route witnesses, which may differ by alternative | lean_proofs/CausalInformationalHistory.lean | `OmegaProtocol.CausalInformation.CausalInformationalHistory.signalAvailable_of_route`, `OmegaProtocol.CausalInformation.CausalInformationalHistory.effectiveConnection_has_route_witnesses`, `OmegaProtocol.CausalInformation.Example.descendant_outcome_records_via_inherited_route`, `OmegaProtocol.CausalInformation.Example.alien_outcome_records_via_archive_route` | Route tags are provenance metadata, not physical paths or dynamics |
+
+The descendant model stipulates both signal availability and historical
+inheritance, then uses a decoder that maps the subtle outcome alternatives to
+the same state. The alien model stipulates a separate archive-availability
+route. Neither result implies an absence of physical interaction or a change
+to a global quantum state. The construction and open questions are documented
+in `docs/research/CAUSAL_INFORMATIONAL_HISTORY.md`.
+
 ---
 
 ## 2. Tier 2 — cross-volume unification theorems (OmegaProtocol)
@@ -139,7 +167,10 @@ from bridge_-prefixed components, which carry the §1.4 caveat.
 | General relativity ↔ cosmology (FLRW) | lean_proofs/OmegaProtocol.lean | `cross_vol05_vol07_flrw` | Structural-consistency |
 | Holography ↔ ER=EPR dictionary | lean_proofs/OmegaProtocol.lean | `cross_vol09_vol22_er_epr_dictionary`, `cross_vol09_vol22_er_epr_dictionary_iff` | Structural-consistency |
 | ER=EPR ↔ black-hole information | lean_proofs/OmegaProtocol.lean | `cross_vol22_vol25_er_epr_bh_info` | Structural-consistency |
-| Consciousness ↔ quantum reference frames | lean_proofs/OmegaProtocol.lean | `cross_vol27_vol49_consciousness_qrf`, `cross_vol49_all_observer_dependent` | Structural-consistency |
+| Consciousness capacity (retention and communication) | lean_proofs/OmegaProtocol.lean; lean_proofs/CausalInformationalHistory.lean | `OmegaProtocol.consciousness_capacity_of_manifested_difference`, `OmegaProtocol.CausalInformation.Perspective.consciousnessCapacity_of_manifestsDifference` | Formalized definition/capability model; not physical validation |
+| Inherited lineage vs effective outcome information | lean_proofs/CausalInformationalHistory.lean; lean_proofs/Vol23_MeasurementProblem.lean | `OmegaProtocol.CausalInformation.Example.descendant_has_causal_inheritance_without_effective_outcome_connection` | Formalized toy signal model; not a collapse law |
+| Later archive acquisition without inherited lineage | lean_proofs/CausalInformationalHistory.lean; lean_proofs/Vol23_MeasurementProblem.lean | `OmegaProtocol.CausalInformation.Example.alien_has_records_without_inherited_lineage` | Formalized toy signal model |
+| Vol49 frame identity and Vol27 integrated-information nonnegativity | lean_proofs/OmegaProtocol.lean | `bridge_vol27_integrated_information_nonneg`, `bridge_vol49_frame_self_identity` | Structural consistency only; not a consciousness↔QRF result |
 | Bridge cross-checks (coupling / entropy / metric) | lean_proofs/OmegaProtocol.lean | `bridge_cross_v01_v04_coupling_symm`, `bridge_cross_v04_v06_entropy_nonneg`, `bridge_cross_v08_v09_mutual_info_nonneg`, `bridge_cross_v10_v13_metric_self_zero`, `bridge_cross_v53_entropy_nonneg`, `bridge_cross_v54_metric_self_zero` | Structural-check-only |
 | Capstones: the corpus bundles consistently | lean_proofs/OmegaProtocol.lean | `omega_protocol_structural_bundle`, `omega_theory_structural_consistency` | Structural-consistency |
 | Supporting identities used by the cross-volume layer | lean_proofs/OmegaProtocol.lean | `fisher_metric_eq_kl_hessian`, `weyl_commutator_poisson`, `twoLevel_kms_temperature_unique`, `real_conservation_of_energy_momentum`, `page_curve` | Formalised (model-internal) |
@@ -164,10 +195,10 @@ models, and their theorems are statements inside those models.
 | Vol09 Holographic Principle | lean_proofs/Vol09_HolographicPrinciple.lean | `entangled_iff_correlation_det_ne_zero`, `isProduct_iff_correlation_det`, `er_epr_iff`, `bridge_entanglement_entropy_eq_bh_entropy` | Formalised; last item structural-check-only |
 | Vol12 Quantum Information | lean_proofs/Vol12_QuantumInformation.lean | `no_cloning_theorem`, `bellPair_strictly_below_capacity` | Formalised |
 | Vol13 Quantum Gravity | lean_proofs/Vol13_QuantumGravity.lean | `wheeler_dewitt_balance`, `constraint_not_automatic` | Formalised |
-| Vol23 Measurement Problem | lean_proofs/Vol23_MeasurementProblem.lean | `dephase_coherence_decay`, `complete_decoherence_vanishes`, `plusState_decohered_purity` | Formalised |
+| Vol23 Measurement Problem | lean_proofs/Vol23_MeasurementProblem.lean | `dephase_coherence_decay`, `complete_decoherence_vanishes`, `plusState_decohered_purity`, `descendant_inherits_history_without_effective_outcome_connection`, `alien_acquires_archive_record_without_inherited_lineage` | Dephasing results formalized; observer cases are separate semantic toy models |
 | Vol24 Non-Locality | lean_proofs/Vol24_NonLocality.lean | `singlet_chsh_attains_tsirelson`, `singlet_violates_classical_bound` | Formalised |
 | Vol25 Black Hole Information | lean_proofs/Vol25_BlackHoleInformation.lean | `pure_marginal_entropies_equal` | Formalised |
-| Vol27 Consciousness | lean_proofs/Vol27_Consciousness.lean | `integrated_info_nonneg`, `phi_nonneg`, `experiences_of_strict_integration`, `cortical_phi_pos` | Formalised (integrated-information toy model) |
+| Vol27 Consciousness | lean_proofs/Vol27_Consciousness.lean | `integrated_info_nonneg`, `phi_nonneg`, `iit_toy_experience_of_strict_integration`, `cortical_phi_pos`, `descendant_causal_without_effective_outcome_connection` | Integrated-information toy and separate retention/communication interface; neither is physical validation |
 | Vol28 Evolutionary Algorithms | lean_proofs/Vol28_EvolutionaryAlgorithms.lean | `fitness_bounded_by_length`, `selection_never_decreases` | Formalised (toy selection model) |
 | Vol29 Ecosystem Dynamics | lean_proofs/Vol29_EcosystemDynamics.lean | `lotka_volterra_equilibrium`, `coexistence_positive` | Formalised |
 | Vol33 AGI | lean_proofs/Vol33_AGI.lean | `general_dominates_max_demand`, `specialization_gap` | Formalised (abstract model) |

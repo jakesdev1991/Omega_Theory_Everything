@@ -7,16 +7,18 @@ import OmegaUnifiedFoundation
   Formalization of Topos Theory.
 
   Model scope (stated honestly):
-  * The excluded-middle theorem is plain classical logic, kept under its
-    legacy name for `OmegaProtocol.lean`; it is not topos theory.
+  * The excluded-middle theorem is ordinary decidable/classical logic; it is
+    not evidence of a topos-theoretic derivation.
   * The categorical content is a concrete skeletal category of finite
     sets: objects are natural numbers (standing for `Fin n`), maps are
     all functions. The category laws, terminal object, binary products,
     equalizers, exponentials, characteristic maps for decidable subsets,
     and pullback-based subobject classification (`skel_subobject_classifier`
     and `skel_subobject_pullback_universal`) are machine-checked below.
-  * Omega-Protocol mapping: subobjects = Q-regions (0D), morphisms = Φ
-    (1D), categorical distance = Ω-metric (2D).
+  * The former domain-to-0D–4D correspondences are not formalized or used
+    by the theorems in this module. In particular, this file establishes no
+    observer-relative causal-history, effective-information, COD, or RCOD
+    interpretation.
 -/
 
 attribute [local instance] Classical.propDecidable
@@ -24,18 +26,9 @@ attribute [local instance] Classical.propDecidable
 namespace OmegaProtocol.Vol36
 open OmegaProtocol
 
-/-- THEOREM: Law of Excluded Middle in a Boolean Algebra (machine-checked) -/
+/-- Excluded middle for a decidable proposition; this is ordinary logic. -/
 theorem boolean_excluded_middle (a : Prop) [Decidable a] : a ∨ ¬a :=
   em a
-
-/-- COROLLARY: Topos Theory from Omega Protocol
-    Subobjects = Q-Regions (0D)
-    Morphisms = Φ (1D)
-    Categorical distance = Ω-Metric (2D)
-    Computation = Informational Viscosity (3D)
-    Logic = RCOD Asymmetry (4D) -/
-theorem topos_from_omega (a : Prop) [Decidable a] : a ∨ ¬a := by
-  exact em a
 
 /-- Consistency bridge (VOL36): the von Neumann entropy satisfies the bound `S ≤ π`.
     Proven against the concrete Q-region model fixed in `OmegaAxioms.lean`;

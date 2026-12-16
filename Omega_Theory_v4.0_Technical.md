@@ -396,6 +396,75 @@ Agent software, token pilots, and the proposed economy are likewise separate
 engineering projects; their implementation status is not evidence for the
 physics.
 
+## 6.1 Causal informational history and perspective-relative manifestation (working proposal, 2026-12-16)
+
+The current working definition is **consciousness as the ability to retain and
+communicate information**. “Communication” is not restricted to language or
+intentional speech: a recoverable, information-bearing physical state can
+communicate. Interpretation, self-reflection, and human-like awareness are not
+prerequisites in this definition. The definition is a proposal, not an
+experimentally established consciousness measure.
+
+The observer update requires a distinction that the earlier theory text did
+not make: **causal inheritance alone does not guarantee that a receiver
+inherits the same informational reality or manifests the same outcome
+distinction as an earlier observer.** Four relations are separate:
+
+1. **Causal inheritance / historical continuity:** whether the receiving event
+   belongs to an inherited history from the earlier event.
+2. **Signal availability:** whether records for the possible outcomes reach or
+   become available to the receiving event.
+3. **Perspective capability:** whether that perspective can decode the
+   difference, retain it, and produce a communicable output that preserves it.
+4. **Perspective manifestation:** whether the distinction survives this
+   receiver-indexed pipeline and therefore participates in its operational
+   informational reality.
+
+In the current abstract model, a perspective is a pipeline
+\(P=(D_P,R_P,C_P)\): decoding, retention, and communication. For a distinction
+between signals \(s_0,s_1\), the model requires a distinct decoded state, a
+distinct retained state, and a distinct communicable output. A causal
+informational connection additionally requires both alternatives to be
+available; an *inherited* effective connection also requires historical
+continuity. The Lean examples make the processing stages independent: one
+perspective decodes two outcomes but merges them in memory, while another
+retains distinct memories but merges them at the communication output. These
+are definitions and toy examples in `lean_proofs/CausalInformationalHistory.lean`,
+not claims derived from quantum dynamics.
+
+**Descendant case.** The toy history stipulates an inherited connection from
+the grandfather's experiment to the descendant and makes both outcome records
+available. The limited descendant perspective maps the two subtle outcome
+records to the same unresolved state and hence cannot retain or communicate
+their difference. The outcomes are equivalent in that perspective even though
+causal inheritance and record availability hold. The same toy descendant can
+still distinguish and communicate an ordinary record: the example is
+information-specific, not a claim of global incapacity.
+
+**Alien/archive case.** The alien has no inherited lineage from the
+grandfather's event, but later acquires an archive record and can process its
+outcome distinction. That is a new effective informational acquisition, not
+retroactive inheritance of the grandfather's perspective.
+
+This does **not** establish that the descendant's body or environment has no
+physical outcome-dependent state. It does not show that cognitive capacity
+changes a global quantum state, prevents decoherence, reverses objective
+collapse, or modifies a Born probability. No such physical dynamics are
+formalized here. If “not affected” is intended as *no physical consequence at
+all*, that requires a separate physical postulate and evidence. The present
+result concerns only which distinctions enter a perspective-specific
+informational history. A physical account must identify measurable receiver
+capacities and record channels, preserve appropriate quantum predictions and
+no-signalling, and supply a discriminating experiment.
+
+The existing `OmegaAxioms.chainOverlapDensity` and `reverseFlux` formulas are
+not reinterpreted as causal-history COD/RCOD. Neither currently measures
+historical lineage, outcome discrimination, or communicability. COD/RCOD must
+remain separate until an operational definition is derived and tested against
+both the descendant and archive cases. The detailed foundational specification
+and open questions are in
+[`docs/research/CAUSAL_INFORMATIONAL_HISTORY.md`](docs/research/CAUSAL_INFORMATIONAL_HISTORY.md).
+
 ## 7. Current epistemic ledger
 
 | Claim or component | Current status |
@@ -409,6 +478,9 @@ physics.
 | GR limit | Recovered on the constant-scalar branch of the stated actions, under their separate assumptions |
 | Curvature-coupled gravitational scalar | Provisional next-test branch with a linear static Schwarzschild zero mode; nonlinear hair, stability, constraints, and Q-region origin open; fundamental ontology unsettled |
 | Black-hole depletion and \(H(A_{BH})\) | Phenomenological ansatz, not a covariant derivation or independent observation |
+| Consciousness as retention and communication | Current working definition; the abstract Lean capability predicate is formal, but its physical operationalization and validation are open |
+| Causal inheritance vs effective informational connection | Semantics are explicit in a toy Lean model; no physical collapse or no-effect law follows |
+| COD/RCOD as causal-history differentiation | Open; existing `chainOverlapDensity` and `reverseFlux` are not identified with the new relation |
 | Theory of Everything claim | Not supported by the current results |
 | Formal unification layer (§9, added 2026-10-20) | Structural-consistency results inside the shared formal corpus; not a physical unification and not evidence for any row above |
 
@@ -471,8 +543,11 @@ are not evidence for the Open rows in §7.
 - Electromagnetism ↔ general relativity: `cross_vol02_vol05_em_stress_energy`.
 - Thermodynamics ↔ black-hole thermodynamics: `cross_vol03_vol08_bh_thermo`.
 - ER=EPR ↔ black-hole information: `cross_vol22_vol25_er_epr_bh_info`.
-- Consciousness ↔ quantum reference frames: `cross_vol27_vol49_consciousness_qrf`
-  and `cross_vol49_all_observer_dependent`.
+- Observer capacity and effective informational connection are formalized
+  separately in `CausalInformationalHistory.lean` and the Vol23/Vol27
+  re-exports. The former Vol27↔Vol49 labels were removed: their old statements
+  established only a nonnegativity fact and a self-frame identity, not a
+  consciousness/reference-frame relation.
 - Capstones: `omega_protocol_structural_bundle` and
   `omega_theory_structural_consistency`.
 
@@ -483,13 +558,15 @@ lean_proofs/PROOF_MAP.md §2.
 
 ## 10. Part II — Extensions: Life & Mind (speculative; added 2026-10-20)
 
-**Status of everything in this section: speculative / analogical.** Nothing
-here is evidence for the gravitational or cosmological claims above, and
-§6's quarantine stands. This section exists because the broader ToE
-material held outside this repository (Drive, ToE-V.Omega 4.4 §§6–7)
-develops these extensions at length while this note previously mentioned
-them only to set them aside; a reader of this note should be able to see
-what they are and exactly how little formal support they currently have.
+**Scope and epistemic status.** The Active Shredding Operator, Metabolic
+Inequality, LTEE interpretation, and Q-Systemic Self below remain speculative
+or analogical; none is evidence for the gravitational or cosmological claims
+above, and §6's quarantine stands. A separate abstract model of causal
+informational histories and perspective capacity is now formalized in
+`CausalInformationalHistory.lean` and described in §6.1. Its definitions and
+toy examples do not validate a physical theory of consciousness or collapse.
+This section also records broader ToE material held in Drive (ToE-V.Omega 4.4
+§§6–7) without upgrading its claim status.
 
 - **Life.** The Drive material proposes an *Active Shredding Operator* for
   living systems and a *Metabolic Inequality* (an information-processing
@@ -499,31 +576,39 @@ what they are and exactly how little formal support they currently have.
   rule for living systems. None of these three items is formalised in
   Lean as stated, and the LTEE case is an interpretation of published
   experimental history, not a result derived from the model.
-- **Mind.** The same material proposes a *Q-Systemic Self*: a self-model
-  described in overlap/entropy terms — anxiety as a low-overlap,
-  high-entropy mode, coherence as a high-overlap state, and psychological
-  "reboots" as crossings of an innovation horizon. This is a case-study
-  narrative, not a formalised or tested model.
+- **Mind.** The current working definition of consciousness is the ability
+  to retain and communicate information. The abstract Lean model makes this
+  capability signal-specific: decoding, retention, and communicable output
+  must all preserve the relevant difference. Its descendant example has
+  inherited lineage and outcome records available but cannot distinguish or
+  communicate the subtle outcome; an alien can later acquire an archive record
+  without inheriting the grandfather's perspective. This is formalized as a
+  semantic toy model, not a physical collapse law or validated consciousness
+  measure. The separate *Q-Systemic Self* proposal—anxiety as low overlap/high
+  entropy, coherence as high overlap, and psychological "reboots" as crossings
+  of an innovation horizon—remains a case-study narrative, not a formalized or
+  tested model.
 - **The ambition, in its own words.** The Drive evidence map summarises
   the intended scope as: a single scalar informational field Φ underlies
   geometry, gravity, cosmology, life, and mind. In this repository that
   sentence is a research ambition, not a result; §7's ledger is unchanged
   by it.
 
-**Neighbouring formal work — not formalisation of the above.** Toy models
-in adjacent domains do exist in the Lean corpus and are worth naming
-precisely so they are not over-read: lean_proofs/Vol27_Consciousness.lean
-formalises an integrated-information toy model (`integrated_info_nonneg`,
-`phi_nonneg`, `experiences_of_strict_integration`, `cortical_phi_pos`);
-lean_proofs/Vol28_EvolutionaryAlgorithms.lean formalises a simple
-selection model (`fitness_bounded_by_length`, `selection_never_decreases`);
-lean_proofs/Vol29_EcosystemDynamics.lean formalises Lotka–Volterra
-equilibria (`lotka_volterra_equilibrium`, `coexistence_positive`); and
-lean_proofs/Vol49_QuantumReferenceFrames.lean formalises frame-change
-facts (`frame_preserves_norm`, `frame_round_trip`) used by the §9
-consciousness ↔ reference-frames structural result. These are formal
-statements inside their own toy models. They do not formalise the Active
-Shredding Operator, the Metabolic Inequality, or the Q-Systemic Self.
+**Formal work and its boundary.** `lean_proofs/CausalInformationalHistory.lean`
+formalizes the retention/communication capability interface and the two toy
+cases described in §6.1. `lean_proofs/Vol27_Consciousness.lean` separately
+formalizes an integrated-information toy model (`integrated_info_nonneg`,
+`phi_nonneg`, `iit_toy_experience_of_strict_integration`, `cortical_phi_pos`);
+that predicate is no longer identified with Omega consciousness. The former
+Vol27↔Vol49 wrapper labels have been removed because their statements did not
+establish a consciousness/reference-frame connection. `Vol28_EvolutionaryAlgorithms.lean`
+formalizes a simple selection model (`fitness_bounded_by_length`,
+`selection_never_decreases`); `Vol29_EcosystemDynamics.lean` formalizes
+Lotka–Volterra equilibria (`lotka_volterra_equilibrium`,
+`coexistence_positive`); and `Vol49_QuantumReferenceFrames.lean` proves
+phase-model facts (`frame_preserves_norm`, `frame_round_trip`). None of these
+formalizes the Active Shredding Operator, Metabolic Inequality, or Q-Systemic
+Self, and none establishes a physical collapse mechanism.
 
 ## 11. External building blocks (added 2026-10-20)
 

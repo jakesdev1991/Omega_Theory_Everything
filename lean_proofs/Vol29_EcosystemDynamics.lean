@@ -6,12 +6,10 @@ import OmegaUnifiedFoundation
   Vol29_EcosystemDynamics.lean
   Machine-checked model: Ecosystem Dynamics (Lotka-Volterra).
 
-  Using Omega Protocol:
-  - 0D: Species = Q-Regions
-  - 1D: Predator-prey interaction = Φ (mutual information)
-  - 2D: Ω-Metric = ecological distance
-  - 3D: Informational Viscosity = population dynamics timescale
-  - 4D: RCOD Asymmetry = ecosystem stability
+  * The former domain-to-0D–4D correspondences are not formalized or used
+    by the theorems in this module. In particular, this file establishes no
+    observer-relative causal-history, effective-information, COD, or RCOD
+    interpretation.
 -/
 
 namespace OmegaProtocol.Vol29

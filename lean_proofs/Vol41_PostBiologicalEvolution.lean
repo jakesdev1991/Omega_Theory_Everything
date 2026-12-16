@@ -12,8 +12,10 @@ import OmegaUnifiedFoundation
   * The substantive theorems are that the table is a genuine metric
     (self-distance zero, symmetry, triangle inequality) and that distinct
     substrates always cost at least one transition unit.
-  * Omega-Protocol mapping: substrates = Q-regions (0D), information
-    transfer = Φ (1D), substrate distance = Ω-metric (2D).
+  * The former domain-to-0D–4D correspondences are not formalized or used
+    by the theorems in this module. In particular, this file establishes no
+    observer-relative causal-history, effective-information, COD, or RCOD
+    interpretation.
 -/
 
 namespace OmegaProtocol.Vol41

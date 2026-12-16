@@ -6,10 +6,10 @@ import OmegaUnifiedFoundation
   Vol24_NonLocality.lean
   Machine-checked model: Bell/CHSH Inequality Violation.
 
-  Using Omega Protocol:
-  - Classical CHSH bound = 2 (from local hidden variables, Φ_local = 0)
-  - Quantum Tsirelson bound = 2√2 (from quantum entanglement, Φ_quantum = 1)
-  - Violation = Φ_quantum - Φ_local > 0
+  * The former domain-to-0D–4D correspondences are not formalized or used
+    by the theorems in this module. In particular, this file establishes no
+    observer-relative causal-history, effective-information, COD, or RCOD
+    interpretation.
 -/
 
 namespace OmegaProtocol.Vol24

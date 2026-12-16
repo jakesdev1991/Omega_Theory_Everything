@@ -11,6 +11,7 @@ package OmegaTheory where
 lean_lib ToE where
   roots := #[
     `OmegaAxioms,
+    `CausalInformationalHistory,
     `OmegaDimensionalHierarchy,
     `OmegaProtocol,
     `OmegaUnifiedFoundation,

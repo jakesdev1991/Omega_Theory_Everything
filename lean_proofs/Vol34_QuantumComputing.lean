@@ -14,8 +14,10 @@ import OmegaUnifiedFoundation
     about an explicit algebra.
   * Substantive theorems: unitarity of H (H†H = I), associativity of gate
     composition, and existence of inverses for every gate.
-  * Omega-Protocol mapping: qubits = Q-regions (0D), gates = Φ operations
-    (1D), circuit depth = Ω-metric (2D).
+  * The former domain-to-0D–4D correspondences are not formalized or used
+    by the theorems in this module. In particular, this file establishes no
+    observer-relative causal-history, effective-information, COD, or RCOD
+    interpretation.
 -/
 
 namespace OmegaProtocol.Vol34

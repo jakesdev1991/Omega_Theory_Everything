@@ -13,9 +13,10 @@ import OmegaUnifiedFoundation
   * Substantive theorems: generality is closed under taking sub-demands
     (a general agent stays general if tasks get easier), and no agent with a
     vanishing capability profile can be general against a positive demand.
-  * Omega-Protocol mapping: agents = Q-regions (0D), perception/action = Φ
-    (1D), decision cycle = informational viscosity (3D), intelligence =
-    RCOD asymmetry (4D).
+  * The former domain-to-0D–4D correspondences are not formalized or used
+    by the theorems in this module. In particular, this file establishes no
+    observer-relative causal-history, effective-information, COD, or RCOD
+    interpretation.
 -/
 
 namespace OmegaProtocol.Vol33

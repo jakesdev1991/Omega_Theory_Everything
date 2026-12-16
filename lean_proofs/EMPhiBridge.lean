@@ -20,12 +20,13 @@ import DynamicCODScale
     A value of this structure is the dictionary entry that identifies, at
     a point, the physical metric with the constant conformal rescaling of
     the flat Euclidean metric by the positive factor `c = ℓ_P(Φ)`, where
-    `Φ` is the Chain-Overlap Density value in question and `ℓ_P(Φ)` is
-    the profile `ℓ_P(Φ) = ℓ_P0 · √(1 − Φ²)` of `DynamicCODScale.lean`
-    (`DynamicCODScale.dynamicPlanckCOD`; the formula is a phenomenological
-    choice adopted there, §2.2 of the v4.0 technical note as cited in that
-    file — it is used here as the dictionary's source formula, not derived
-    here).  The structure's fields are that identification stated as data:
+    `Φ` is the existing Q-region pair scalar used as a profile input. The
+    profile `ℓ_P(Φ) = ℓ_P0 · √(1 − Φ²)` is the phenomenological choice
+    `DynamicCODScale.dynamicPlanckCOD`, adopted there and used here as the
+    dictionary's source formula, not derived here. This `Φ` is not the
+    receiver-specific effective-information or causal-history relation in
+    `CausalInformationalHistory.lean`. The structure's fields are that
+    identification stated as data:
     the `Φ` value, the COD environment (baseline `ℓ_P0 > 0`), the physical
     range hypothesis `Φ² < 1`, and the factor itself together with the
     equation identifying it with `ℓ_P(Φ)`.  Nothing in the structure is a

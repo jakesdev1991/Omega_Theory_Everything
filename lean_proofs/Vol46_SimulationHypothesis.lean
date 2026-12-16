@@ -11,8 +11,10 @@ import OmegaUnifiedFoundation
     base), ...`. The substantive theorems are that simulation strata ascend
     strictly, that the base layer is provably not itself a simulation, and
     that the "simulates" preorder is reflexive and transitive.
-  * Omega-Protocol mapping: simulated worlds = Q-regions (0D), computation
-    layers = Φ (1D).
+  * The former domain-to-0D–4D correspondences are not formalized or used
+    by the theorems in this module. In particular, this file establishes no
+    observer-relative causal-history, effective-information, COD, or RCOD
+    interpretation.
 -/
 
 namespace OmegaProtocol.Vol46

@@ -1,38 +1,55 @@
-# Q-region → scalar-Gauss-Bonnet coupling: derivation record
+# Q-region overlap to scalar-Gauss-Bonnet coupling (ansatz)
 
-**Status (2026-11-06):** first machine-checked bridge from the Q-region overlap
-`Φ` to the SGB coupling `η`. Committed as `lean_proofs/QRegionCoupling.lean`
-(build green, 0 sorry, 0 axioms; ToE = 8731 jobs).
+**Status (reviewed 2026-12-16):** an algebraic toy model with an explicit
+coupling choice. The earlier “derivation” and “prediction” language overstated
+what the Lean source establishes. `lean_proofs/QRegionCoupling.lean` has not
+been kernel-verified on the current branch; historical CI results from an
+earlier revision do not validate this branch.
 
-## The chain
+## What the Lean source defines
 
-All steps except the last are definitions already in the corpus
-(`OmegaAxioms`, `DynamicCODScale`):
+The existing Q-region model supplies a pair scalar `Φ`, mutual information,
+and an entropy-normalized overlap. `DynamicCODScale` supplies a selected
+profile
 
-1. Pair overlap: `Φ R₁ R₂ = min d₁ d₂` for distinct regions, `1` for self
-2. Mutual information: `I = Φ(1-Φ)·(S₁+S₂)/2`
-3. Planck factor: `ℓ_P(Φ) = ℓ_P0·√(1-Φ²)` (canonical env: `ℓ_P0 = 1`)
-4. Curvature scale: `𝒢 ~ 1/ℓ_P⁴` at the pair overlap
-5. **Coupling ansatz (the one unproven step):** `η = ℓ_P(Φ)²`
+\[
+\ell_P(\phi)=\ell_{P0}\sqrt{1-\phi^2}.
+\]
 
-## What is proved in Lean
+`QRegionCoupling.etaFromPhi` makes the additional modeling choice
 
-- `etaFromPhi_eq`: η(Φ) = ℓ_P0²·(1-Φ²)
-- `etaFromPhi_nonneg`, `etaFromPhi_le`: 0 ≤ η ≤ ℓ_P0²
-- `etaFromPhi_zero` / `etaFromPhi_one`: η(0) = ℓ_P0², η(1) = 0
-- `etaFromPhi_anti`: η strictly decreasing in Φ on [0,1]
-- `etaPair_eq`, `etaPair_pos` (for Φ<1), `etaPair_self`: η(R,R) = 0
-- `thresholdOverlap`: Φ* = √(1 - λ₁M²/ℓ_P0²) and
-  `etaOverM2_at_threshold`: η(Φ*)/M² = λ₁ exactly
+\[
+\eta(\phi):=\ell_P(\phi)^2.
+\]
 
-## Honest interpretation
+Given that definition and the stated domain condition, Lean proves algebraic
+identities and bounds including
 
-- This **derives η from Φ**, closing the "η is not derived from the Q-region
-  benchmarks" gap flagged in GAUSS_BONNET_SCALARIZATION.md §2 — but only by
-  *identifying* η with ℓ_P(Φ)². That identification is a modeling choice,
-  now explicit and machine-checked, not hidden.
-- It **predicts the overlap** required for scalarization at mass M:
-  Φ* = √(1 - λ₁M²/ℓ_P0²), with λ₁ ≈ 0.7256092. For astrophysical M ≫ ℓ_P0
-  this is unphysical (imaginary), so the SGB branch is only relevant for
-  Planck-scale black holes — a real constraint the derivation makes visible.
-- It does NOT derive M, does not fix ℓ_P0, and does not prove stability.
+\[
+\eta(\phi)=\ell_{P0}^2(1-\phi^2),
+\qquad 0\leq\eta(\phi)\leq\ell_{P0}^2,
+\]
+
+as well as endpoint, monotonicity, and pair-level consequences. `thresholdOverlap`
+solves this chosen expression for an externally supplied `lam₁`; it does not
+establish that a physical scalarization threshold has that value.
+
+## What is not established
+
+The file does not formalize or derive the proposed curvature scaling
+\(\mathcal G\sim1/\ell_P^4\), a scalar-Gauss-Bonnet field equation, a zero-mode
+solution, a physical threshold, or a connection to observations. The
+identification \(\eta=\ell_P(\phi)^2\) is a constitutive ansatz, not a
+consequence of dynamics. Algebraic correctness of that ansatz does not validate
+it physically.
+
+The `Φ` here is the existing Q-region pair scalar. It is **not** the
+perspective-specific effective-information relation in
+`CausalInformationalHistory.lean`, and it is not a measure of causal lineage,
+retention, communication, or observer-relative manifested reality. The current
+COD/RCOD formulas are not identified with those observer-history concepts.
+
+The separate `docs/research/GAUSS_BONNET_SCALARIZATION.md` records a numerical
+candidate-model calculation. Neither that calculation nor this algebraic
+profile bridge establishes an observer-dependent collapse law or a global
+physical absence of consequences for an observer-inaccessible record.

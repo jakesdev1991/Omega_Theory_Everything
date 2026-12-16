@@ -12,9 +12,10 @@ import OmegaUnifiedFoundation
   * Substantive theorems: fitness is bounded by genome length, and binary
     tournament selection never picks a candidate below both competitors'
     fitness (selection never decreases fitness below the worse parent).
-  * Omega-Protocol mapping: populations = Q-regions (0D), fitness =
-    informational impedance (2D), exploration rate = informational
-    viscosity (3D).
+  * The former domain-to-0D–4D correspondences are not formalized or used
+    by the theorems in this module. In particular, this file establishes no
+    observer-relative causal-history, effective-information, COD, or RCOD
+    interpretation.
 -/
 
 namespace OmegaProtocol.Vol28

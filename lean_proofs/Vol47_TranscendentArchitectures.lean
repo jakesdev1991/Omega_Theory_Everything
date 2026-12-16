@@ -12,8 +12,10 @@ import OmegaUnifiedFoundation
     proven strictly increasing.
   * "Type-IV" existence is the inhabitation of the top tier, kept under its
     legacy name as the protocol bridge.
-  * Omega-Protocol mapping: civilizations = Q-regions (0D), engineering
-    reach = Φ (1D).
+  * The former domain-to-0D–4D correspondences are not formalized or used
+    by the theorems in this module. In particular, this file establishes no
+    observer-relative causal-history, effective-information, COD, or RCOD
+    interpretation.
 -/
 
 namespace OmegaProtocol.Vol47

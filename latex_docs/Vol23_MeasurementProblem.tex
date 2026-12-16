@@ -4,7 +4,7 @@
 \usepackage{amssymb}
 \usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
 
-\title{Omega Theory --- Volume 23\\\Large Decoherence and the Measurement Problem: A Model-Scoped Summary}
+\title{Omega Theory --- Volume 23\\\Large Dephasing and Observer-Relative Records: A Model-Scoped Summary}
 \author{Omega Protocol}
 \date{\today}
 
@@ -13,30 +13,28 @@
 \maketitle
 
 \begin{quote}
-\textbf{Status.} Formal counterpart: \texttt{lean\_proofs/Vol23\_MeasurementProblem.lean}. The file is a model of a single qubit under dephasing. It establishes: (i) the dephasing channel is trace preserving; (ii) the dephasing channel decays off-diagonal coherence; (iii) complete decoherence removes off-diagonal terms; (iv) purity is at most one, and strictly decreases for the decohered state $|+\rangle$. The file does not establish objective collapse, a quantum Fisher information bound on decoherence, or any role for observers. The measurement-collapse claims in earlier text are withdrawn. Physical interpretation: open.
+\textbf{Status.} The qubit channel results are formalized in \texttt{lean\_proofs/Vol23\_MeasurementProblem.lean}. A separate, abstract observer-capacity model is formalized in \texttt{lean\_proofs/CausalInformationalHistory.lean} and re-exported here. The two models are not derived from one another. Neither establishes objective collapse, a cognitive cause of collapse, or the absence of physical effects on an observer. Physical interpretation: open.
 \end{quote}
 
 \section*{Layman's Summary}
-Decoherence explains why quantum superpositions appear classical when a system interacts with its environment. It does not, by itself, solve the measurement problem of which outcome occurs. This volume records a single-qubit dephasing model, and the basic facts about it. It is not a resolution of the measurement problem.
+A dephasing channel can suppress the off-diagonal coherence of a qubit, but that fact alone does not solve the measurement problem of which outcome occurs. Separately, Omega Theory now has a working semantic proposal: a signal difference enters a particular perspective only if it is available and that perspective can distinguish, retain, and communicate it. The formal example of a descendant who cannot resolve a subtle outcome is a toy model of perspective-relative information, not a result about physical collapse.
 
 \section{Dephasing Model (Formal Result within the Model)}
-The formal file defines a dephasing channel on a single qubit. It shows that the channel preserves trace, and that off-diagonal coherence decays under it. With complete decoherence, the off-diagonal terms vanish. These are standard facts about this channel.
+The formal file defines a dephasing channel on a single qubit. It shows that the channel preserves trace, and that off-diagonal coherence decays under it. With complete dephasing, the off-diagonal terms vanish. These are properties of the chosen channel model.
 
 \section{Purity Loss (Formal Result within the Model)}
 Purity is at most one, and the file shows that the decohered state $|+\rangle$ has strictly lower purity after dephasing. This is an elementary property of the model.
 
-\section{Objective Collapse (Model Assumption, Not Formalized)}
-The earlier claim that wavefunction collapse is an objective physical process driven by accumulated informational mass has no formal counterpart. It is withdrawn as a claim of this work and is listed as an open item.
+\section{Perspective Capacity (Separate Semantic Model)}
+The imported perspective model separates inherited history, signal availability, decoding, retention, and communication. It proves a toy result in which both possible outcome records are available to a descendant in the grandfather's lineage, yet the descendant's decoder maps them to the same unresolved state. It separately models a decoder that distinguishes outcomes but a memory that merges them, and a memory that retains them but a communication map that merges them. The descendant therefore has no effective informational connection to that particular outcome difference in the model. An alien can instead acquire an archive record without inherited lineage. These are stipulated signal-processing examples; they do not follow from the qubit channel and do not imply that no physical effect occurs.
 
-\section{Decoherence Limit and QFIM (No Formal Counterpart)}
-The earlier claim that the transition to classical behavior occurs exactly at a Quantum Fisher Information bound has no formal counterpart. It is withdrawn.
-
-\section{The Observer (No Formal Counterpart)}
-The earlier claim that any sufficiently massive and complex physical subsystem constitutes an observer has no formal counterpart. Measurement is not modeled in this volume.
+\section{Objective Collapse and Observer-Driven Dynamics (Not Established)}
+No objective-collapse dynamics are formalized here. Nor is there a theorem that a person's ability to understand or communicate changes a global quantum state, prevents decoherence, or removes physical records. Any such claim would require a distinct physical model and an empirical discriminator.
 
 \section{Scope and Open Items}
 \begin{itemize}
-  \item Not established here: the solution of the measurement problem; objective collapse; the decoherence rate for physical systems; any role for observers.
+  \item Not established: a solution to the measurement problem; objective collapse; a physical derivation of observer capacities; the decoherence rate for physical systems; or whether a perspective-inaccessible physical record can still have other physical consequences.
+  \item The relationship between the observer-capacity model and Born-rule predictions, decoherence, and no-signalling remains open.
 \end{itemize}
 
 \end{document}
