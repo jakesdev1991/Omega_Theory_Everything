@@ -40,41 +40,6 @@
       "declarations": 10,
       "sha256": "f3762233664884d56654a3bbfdaf191f7a0f97b6e020d45e39c363615fe5484e"
     },
-    "EvidenceGraph.lean": {
-      "code_lines": 7,
-      "declarations": 0,
-      "sha256": "737666f473c048b41111d9bb9a8fe1007a9c2d97b8dcf3fd77c7eeb3da010f71"
-    },
-    "EvidenceGraph/CommercialGates.lean": {
-      "code_lines": 330,
-      "declarations": 33,
-      "sha256": "d91e6f66ed6bd46a672e3e4c3f408e6c915b46c9b88d4f1cfaeae011d0e4d286"
-    },
-    "EvidenceGraph/Conformance.lean": {
-      "code_lines": 217,
-      "declarations": 33,
-      "sha256": "353d4161517e05c696c3e473b31919d2df72695c055122a4c74d7d55dd4159a4"
-    },
-    "EvidenceGraph/Metrics.lean": {
-      "code_lines": 84,
-      "declarations": 15,
-      "sha256": "01e75706e70cc962a044349fb8d1b74cea938f03f7f063de94c05e8dfe679f64"
-    },
-    "EvidenceGraph/Preservation.lean": {
-      "code_lines": 34,
-      "declarations": 3,
-      "sha256": "ce9db60e991878c3ada50fdd64c77230b510df22b1bf400367da82df33234226"
-    },
-    "EvidenceGraph/Resolution.lean": {
-      "code_lines": 99,
-      "declarations": 13,
-      "sha256": "2852a1ada944b3cb250ff91944e5514b53c0230ea42ff726557c846859aa9423"
-    },
-    "EvidenceGraph/Types.lean": {
-      "code_lines": 111,
-      "declarations": 26,
-      "sha256": "16959d1905dd3c099f4453d18f4b53b9dad272e681e455eb57a31e5a25b356a7"
-    },
     "InformationPhysics.lean": {
       "code_lines": 243,
       "declarations": 45,
@@ -120,11 +85,6 @@
       "declarations": 22,
       "sha256": "df2864fba3bac1ac61dc45739f268971eaf2136453aa0f9f26bacc31ede16580"
     },
-    "QRegionCoupling.lean": {
-      "code_lines": 87,
-      "declarations": 15,
-      "sha256": "04bcd6df91fe16aaecad3d454e009e9ff81c713fa545d2343ef43c5e14c5b1c6"
-    },
     "RadialDilation.lean": {
       "code_lines": 174,
       "declarations": 27,
@@ -135,15 +95,10 @@
       "declarations": 17,
       "sha256": "0e64f4bdd216ba27513ba9458de166a666980d29b229f44c04ec621adece3449"
     },
-    "SGBZeroMode.lean": {
-      "code_lines": 36,
-      "declarations": 9,
-      "sha256": "4f041f53da4ff96e81a3b1a7b6441aca63c725578dcc7e6aa76a8a128d0566e4"
-    },
     "ToE.lean": {
-      "code_lines": 82,
+      "code_lines": 73,
       "declarations": 0,
-      "sha256": "b5e1c2ef60ec30c69b975389174fcea18e91bcfa32a253f2c80926d11f60e478"
+      "sha256": "a47de2a5237e1645fe6fb72970d31c3e561dc8aa52a7b64827fd6c68e668afbe"
     },
     "Vol01_ClassicalMechanics.lean": {
       "code_lines": 194,
@@ -416,9 +371,9 @@
       "sha256": "d1980386920266028639c9bceea72f0fd0f2aeb90b0f8f2ca52e53a7d215d75e"
     },
     "lakefile.lean": {
-      "code_lines": 92,
+      "code_lines": 83,
       "declarations": 0,
-      "sha256": "45391ac1fd54b07e4621b8e41277f95628e1af06855e019d45829707a7419707"
+      "sha256": "977dc1108c235ac0765cf3573e17ce1936f5eb3ae31562e86d979dbfeed3afaf"
     }
   },
   "version": 1

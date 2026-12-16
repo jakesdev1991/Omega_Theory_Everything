@@ -85,12 +85,5 @@ lean_lib ToE where
     `RadialMetric,
     `RadialDilation,
     `SGBZeroMode,
-    `QRegionCoupling,
-    `EvidenceGraph,
-    `EvidenceGraph.Types,
-    `EvidenceGraph.Preservation,
-    `EvidenceGraph.Resolution,
-    `EvidenceGraph.Metrics,
-    `EvidenceGraph.CommercialGates,
-    `EvidenceGraph.Conformance
+    `QRegionCoupling
   ]

@@ -104,16 +104,8 @@ def main() -> int:
         scratch.mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="kernel-audit-", dir=scratch) as temp:
             report = Path(temp) / "Report.lean"
-            # Additive roots such as EvidenceGraph are Lake targets but need an
-            # explicit import here: `import ToE` reaches only the ToE module,
-            # not every root listed for the library.
-            extra_imports = sorted(
-                {name.split(".", 1)[0] for name in targets if name.startswith("EvidenceGraph.")}
-            )
             report.write_text(
-                "import ToE\n"
-                + "".join(f"import {module}\n" for module in extra_imports)
-                + "set_option pp.fullNames true\n"
+                "import ToE\nset_option pp.fullNames true\n"
                 + "".join(f"#print axioms {name}\n" for name in targets),
                 encoding="utf-8",
             )
