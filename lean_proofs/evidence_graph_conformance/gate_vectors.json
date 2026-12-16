@@ -1,0 +1,197 @@
+{
+  "vector_version": "evidence-graph-conformance-2.0.0",
+  "description": "Independent gate vectors: abstract production evidence, Lean decision, and production compute_gates status.",
+  "cases": [
+    {
+      "id": "aggregation-zero-preservation",
+      "capability": "Evidence aggregation",
+      "evidence": {"rowsPreserved": false, "identityConflictCount": 0},
+      "expected_status": "NOT_READY",
+      "production": {"input_row_count": 277, "source_record_count": 278, "conflicting_identity_count": 0}
+    },
+    {
+      "id": "aggregation-full-preservation",
+      "capability": "Evidence aggregation",
+      "evidence": {"rowsPreserved": true, "identityConflictCount": 0},
+      "expected_status": "READY",
+      "production": {"input_row_count": 278, "source_record_count": 278, "conflicting_identity_count": 0}
+    },
+    {
+      "id": "aggregation-conflict-blocks-ready",
+      "capability": "Evidence aggregation",
+      "evidence": {"rowsPreserved": true, "identityConflictCount": 1},
+      "expected_status": "NOT_READY",
+      "production": {"input_row_count": 278, "source_record_count": 278, "conflicting_identity_count": 1}
+    },
+    {
+      "id": "cross-source-zero-coverage",
+      "capability": "Cross-source intelligence",
+      "evidence": {"validatedCategoryCount": 0, "validatedIndependentOriginCount": 0},
+      "expected_status": "NOT_READY",
+      "production": {"clusters": [{"source_category_count": 1, "independent_origin_count": 0}]}
+    },
+    {
+      "id": "cross-source-partial-coverage",
+      "capability": "Cross-source intelligence",
+      "evidence": {"validatedCategoryCount": 2, "validatedIndependentOriginCount": 1},
+      "expected_status": "NOT_READY",
+      "production": {"clusters": [{"source_category_count": 2, "independent_origin_count": 1}]}
+    },
+    {
+      "id": "cross-source-full-coverage",
+      "capability": "Cross-source intelligence",
+      "evidence": {"validatedCategoryCount": 2, "validatedIndependentOriginCount": 3},
+      "expected_status": "READY_WITH_LIMITATIONS",
+      "production": {"clusters": [{"source_category_count": 3, "independent_origin_count": 2}]}
+    },
+    {
+      "id": "case-no-clusters",
+      "capability": "Case reconstruction",
+      "evidence": {"validClusterCount": 0},
+      "expected_status": "NOT_READY",
+      "production": {"clusters": [], "records": [], "links": [], "conflicting_identity_count": 0}
+    },
+    {
+      "id": "case-invalid-cluster",
+      "capability": "Case reconstruction",
+      "evidence": {"validClusterCount": 1, "invalidClusterCount": 1},
+      "expected_status": "NOT_READY",
+      "production": {"clusters": [{"source_record_refs": []}], "records": [], "links": [], "conflicting_identity_count": 0}
+    },
+    {
+      "id": "case-invalid-relationship",
+      "capability": "Case reconstruction",
+      "evidence": {"validClusterCount": 1, "invalidRelationshipCount": 1},
+      "expected_status": "NOT_READY",
+      "production": {
+        "clusters": [{"source_record_refs": [["s", "r1"], ["s", "r2"]]}],
+        "records": [
+          {"source_id": "s", "source_record_id": "r1", "county_folio": "F1"},
+          {"source_id": "s", "source_record_id": "r2", "county_folio": "F1"}
+        ],
+        "links": [{"link_type": "name_only", "status": "candidate_only", "from_ref": ["s", "r1"], "to_ref": ["s", "r2"]}],
+        "conflicting_identity_count": 0
+      }
+    },
+    {
+      "id": "case-identity-conflict",
+      "capability": "Case reconstruction",
+      "evidence": {"validClusterCount": 1, "identityConflictCount": 1},
+      "expected_status": "NOT_READY",
+      "production": {
+        "clusters": [{"source_record_refs": [["s", "r1"]]}],
+        "records": [{"source_id": "s", "source_record_id": "r1", "county_folio": "F1"}],
+        "links": [],
+        "conflicting_identity_count": 1
+      }
+    },
+    {
+      "id": "case-zero-links-pending-review",
+      "capability": "Case reconstruction",
+      "evidence": {"validClusterCount": 1, "validatedCrossSourceLinkCount": 0},
+      "expected_status": "MANUAL_REVIEW_REQUIRED",
+      "production": {
+        "clusters": [{"source_record_refs": [["s", "r1"], ["s", "r2"]]}],
+        "records": [
+          {"source_id": "s", "source_record_id": "r1", "county_folio": "F1"},
+          {"source_id": "s", "source_record_id": "r2", "county_folio": "F1"}
+        ],
+        "links": [],
+        "conflicting_identity_count": 0
+      }
+    },
+    {
+      "id": "case-validated-link",
+      "capability": "Case reconstruction",
+      "evidence": {"validClusterCount": 1, "validatedCrossSourceLinkCount": 1},
+      "expected_status": "READY_WITH_LIMITATIONS",
+      "production": {
+        "clusters": [{"source_record_refs": [["s", "r1"], ["s", "r2"], ["s2", "r3"]]}],
+        "records": [
+          {"source_id": "s", "source_record_id": "r1", "county_folio": "F1"},
+          {"source_id": "s", "source_record_id": "r2", "county_folio": "F1"},
+          {"source_id": "s2", "source_record_id": "r3", "county_folio": "F1"}
+        ],
+        "links": [{"link_type": "county_folio", "status": "candidate_only", "from_folio": "F1", "to_folio": "F1", "from_ref": ["s", "r1"], "to_ref": ["s2", "r3"]}],
+        "conflicting_identity_count": 0
+      }
+    },
+    {
+      "id": "entity-unmet-obligations",
+      "capability": "Entity attribution",
+      "evidence": {"evaluationAssessed": false},
+      "expected_status": "MANUAL_REVIEW_REQUIRED",
+      "production": {"evaluation": {"status": "NOT_ASSESSED", "case_count": 0, "false_positives": 0, "manually_audited_case_count": 0, "independent_review_count": 0, "real_precision_recall_available": false, "resolvable_denominator": 0}, "entity_level_separation": {"status": "NOT_ASSESSED"}}
+    },
+    {
+      "id": "entity-partial-audits",
+      "capability": "Entity attribution",
+      "evidence": {"evaluationAssessed": true, "entitySeparationPass": true, "manuallyAuditedCaseCount": 24, "distinctEvidencedSecondReviews": 10, "realPrecisionRecallAvailable": true, "resolvableDenominator": 100},
+      "expected_status": "MANUAL_REVIEW_REQUIRED",
+      "production": {"evaluation": {"status": "ASSESSED", "manually_audited_case_count": 24, "false_positives": 0, "independent_review_count": 10, "real_precision_recall_available": true, "resolvable_denominator": 100}, "entity_level_separation": {"status": "PASS"}}
+    },
+    {
+      "id": "entity-partial-second-reviews",
+      "capability": "Entity attribution",
+      "evidence": {"evaluationAssessed": true, "entitySeparationPass": true, "manuallyAuditedCaseCount": 25, "distinctEvidencedSecondReviews": 9, "realPrecisionRecallAvailable": true, "resolvableDenominator": 100},
+      "expected_status": "MANUAL_REVIEW_REQUIRED",
+      "production": {"evaluation": {"status": "ASSESSED", "manually_audited_case_count": 25, "false_positives": 0, "independent_review_count": 9, "real_precision_recall_available": true, "resolvable_denominator": 100}, "entity_level_separation": {"status": "PASS"}}
+    },
+    {
+      "id": "entity-zero-denominator",
+      "capability": "Entity attribution",
+      "evidence": {"evaluationAssessed": true, "entitySeparationPass": true, "manuallyAuditedCaseCount": 25, "distinctEvidencedSecondReviews": 10, "realPrecisionRecallAvailable": true, "resolvableDenominator": 0},
+      "expected_status": "MANUAL_REVIEW_REQUIRED",
+      "production": {"evaluation": {"status": "ASSESSED", "manually_audited_case_count": 25, "false_positives": 0, "independent_review_count": 10, "real_precision_recall_available": true, "resolvable_denominator": 0}, "entity_level_separation": {"status": "PASS"}}
+    },
+    {
+      "id": "entity-full-obligations",
+      "capability": "Entity attribution",
+      "evidence": {"evaluationAssessed": true, "entitySeparationPass": true, "manuallyAuditedCaseCount": 25, "distinctEvidencedSecondReviews": 10, "realPrecisionRecallAvailable": true, "resolvableDenominator": 100},
+      "expected_status": "READY_WITH_LIMITATIONS",
+      "production": {"evaluation": {"status": "ASSESSED", "manually_audited_case_count": 25, "false_positives": 0, "independent_review_count": 10, "real_precision_recall_available": true, "resolvable_denominator": 100}, "entity_level_separation": {"status": "PASS"}}
+    },
+    {
+      "id": "artifact-zero-coverage",
+      "capability": "Artifact-backed reporting",
+      "evidence": {"artifactRecordNumerator": 0, "artifactRecordDenominator": 0, "artifactCaseNumerator": 0, "artifactCaseDenominator": 0},
+      "expected_status": "READY_WITH_LIMITATIONS",
+      "production": {"A_r": 0.0, "A_c": 0.0}
+    },
+    {
+      "id": "artifact-partial-coverage",
+      "capability": "Artifact-backed reporting",
+      "evidence": {"artifactRecordNumerator": 1, "artifactRecordDenominator": 2, "artifactCaseNumerator": 1, "artifactCaseDenominator": 2},
+      "expected_status": "READY_WITH_LIMITATIONS",
+      "production": {"A_r": 0.5, "A_c": 0.5}
+    },
+    {
+      "id": "artifact-full-coverage",
+      "capability": "Artifact-backed reporting",
+      "evidence": {"artifactRecordNumerator": 278, "artifactRecordDenominator": 278, "artifactCaseNumerator": 231, "artifactCaseDenominator": 231},
+      "expected_status": "READY",
+      "production": {"A_r": 1.0, "A_c": 1.0}
+    },
+    {
+      "id": "litigation-pending-human-review",
+      "capability": "Litigation-support evidence",
+      "evidence": {},
+      "expected_status": "MANUAL_REVIEW_REQUIRED",
+      "production": {}
+    },
+    {
+      "id": "roster-not-assessed",
+      "capability": "Roster monitoring",
+      "evidence": {},
+      "expected_status": "NOT_ASSESSED",
+      "production": {}
+    },
+    {
+      "id": "public-delivery-pending-review",
+      "capability": "Public commercial delivery",
+      "evidence": {},
+      "expected_status": "MANUAL_REVIEW_REQUIRED",
+      "production": {}
+    }
+  ]
+}

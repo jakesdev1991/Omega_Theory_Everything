@@ -1,0 +1,17 @@
+{
+  "vector_version": "evidence-graph-conformance-2.0.0",
+  "description": "Strong manifest completeness vectors; base is a lineage-complete manifest with current non-self hashes and no discrepancies.",
+  "cases": [
+    {"id": "manifest-complete", "expected_complete": true, "overrides": {}},
+    {"id": "manifest-empty-output", "expected_complete": false,
+     "overrides": {"outputFiles": [], "outputHashes": [], "expectedOutputHashes": []}},
+    {"id": "manifest-missing-lineage", "expected_complete": false,
+     "overrides": {"parserVersion": ""}},
+    {"id": "manifest-missing-nonself-hash", "expected_complete": false,
+     "overrides": {"dropOutputHash": "exceptions.json"}},
+    {"id": "manifest-stale-hash", "expected_complete": false,
+     "overrides": {"staleExpectedHash": "capability_report.html"}},
+    {"id": "manifest-discrepancy", "expected_complete": false,
+     "overrides": {"discrepancies": [{"vectorId": "V1", "category": "resolution", "detail": "mismatch"}]}}
+  ]
+}

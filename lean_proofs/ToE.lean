@@ -73,3 +73,10 @@ import ProofRegression
 import RadialDilation
 import SGBZeroMode
 import QRegionCoupling
+import EvidenceGraph
+import EvidenceGraph.Types
+import EvidenceGraph.Preservation
+import EvidenceGraph.Resolution
+import EvidenceGraph.Metrics
+import EvidenceGraph.CommercialGates
+import EvidenceGraph.Conformance

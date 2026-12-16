@@ -1,0 +1,341 @@
+{
+  "vector_version": "evidence-graph-conformance-2.0.0",
+  "description": "Hand-authored evidence-graph metric vectors. check.py independently builds production-shaped rows and abstract Lean records from the same raw fields, then compares declared expectations, production metrics, and compiled Lean metricCode. Ratios are exact and include claimless cases in the case denominator.",
+  "cases": [
+    {
+      "id": "one-covered-one-excluded-claimless",
+      "records": [
+        {
+          "source_record_id": "R1",
+          "source_id": "src-a",
+          "case_id": "case-1",
+          "county_folio": null,
+          "eligible": true,
+          "artifact_status": "HASH_MATCH",
+          "source_independence_class": "PRIMARY_ORIGIN",
+          "claim_id": "C1",
+          "conflicts": []
+        },
+        {
+          "source_record_id": "R2",
+          "source_id": "src-b",
+          "case_id": "case-2",
+          "county_folio": null,
+          "eligible": false,
+          "artifact_status": "MISSING_ARTIFACT",
+          "source_independence_class": "INDEPENDENT_PRIMARY",
+          "claim_id": "C2",
+          "conflicts": []
+        }
+      ],
+      "expected": {
+        "case_count": 2,
+        "cases_all_verified": 1,
+        "cases_without_claims": 1,
+        "claim_count": 1,
+        "claims_covered": 1,
+        "A_r": "1/1",
+        "A_c": "1/2",
+        "independent_origins": 2,
+        "eligible_ids_preserved": true,
+        "contradictions_preserved": true
+      }
+    },
+    {
+      "id": "all-claimless-cases",
+      "records": [
+        {
+          "source_record_id": "R3",
+          "source_id": "src-a",
+          "case_id": "case-3",
+          "county_folio": null,
+          "eligible": false,
+          "artifact_status": "MISSING_ARTIFACT",
+          "source_independence_class": "PRIMARY_ORIGIN",
+          "claim_id": "C3",
+          "conflicts": []
+        },
+        {
+          "source_record_id": "R4",
+          "source_id": "src-b",
+          "case_id": "case-4",
+          "county_folio": null,
+          "eligible": false,
+          "artifact_status": "HASH_MATCH",
+          "source_independence_class": "SECONDARY_DERIVED",
+          "claim_id": "C4",
+          "conflicts": []
+        }
+      ],
+      "expected": {
+        "case_count": 2,
+        "cases_all_verified": 0,
+        "cases_without_claims": 2,
+        "claim_count": 0,
+        "claims_covered": 0,
+        "A_r": "0/1",
+        "A_c": "0/1",
+        "independent_origins": 1,
+        "eligible_ids_preserved": true,
+        "contradictions_preserved": true
+      }
+    },
+    {
+      "id": "zero-cases",
+      "records": [],
+      "expected": {
+        "case_count": 0,
+        "cases_all_verified": 0,
+        "cases_without_claims": 0,
+        "claim_count": 0,
+        "claims_covered": 0,
+        "A_r": "0/1",
+        "A_c": "0/1",
+        "independent_origins": 0,
+        "eligible_ids_preserved": true,
+        "contradictions_preserved": true
+      }
+    },
+    {
+      "id": "mixed-artifact-statuses",
+      "records": [
+        {
+          "source_record_id": "R5",
+          "source_id": "src-a",
+          "case_id": "case-5",
+          "county_folio": null,
+          "eligible": true,
+          "artifact_status": "HASH_MATCH",
+          "source_independence_class": "PRIMARY_ORIGIN",
+          "claim_id": "C5",
+          "conflicts": []
+        },
+        {
+          "source_record_id": "R6",
+          "source_id": "src-b",
+          "case_id": "case-6",
+          "county_folio": null,
+          "eligible": true,
+          "artifact_status": "HASH_MISMATCH",
+          "source_independence_class": "INDEPENDENT_PRIMARY",
+          "claim_id": "C6",
+          "conflicts": []
+        },
+        {
+          "source_record_id": "R7",
+          "source_id": "src-c",
+          "case_id": "case-7",
+          "county_folio": null,
+          "eligible": true,
+          "artifact_status": "MISSING_ARTIFACT",
+          "source_independence_class": "SECONDARY_DERIVED",
+          "claim_id": "C7",
+          "conflicts": []
+        },
+        {
+          "source_record_id": "R8",
+          "source_id": "src-d",
+          "case_id": "case-8",
+          "county_folio": null,
+          "eligible": true,
+          "artifact_status": "UNREADABLE_ARTIFACT",
+          "source_independence_class": "AGGREGATED",
+          "claim_id": "C8",
+          "conflicts": []
+        },
+        {
+          "source_record_id": "R9",
+          "source_id": "src-e",
+          "case_id": "case-9",
+          "county_folio": null,
+          "eligible": true,
+          "artifact_status": "UNSUPPORTED_ARTIFACT_FORMAT",
+          "source_independence_class": "UNKNOWN_DEPENDENCY",
+          "claim_id": "C9",
+          "conflicts": []
+        }
+      ],
+      "expected": {
+        "case_count": 5,
+        "cases_all_verified": 1,
+        "cases_without_claims": 0,
+        "claim_count": 5,
+        "claims_covered": 1,
+        "A_r": "1/5",
+        "A_c": "1/5",
+        "independent_origins": 2,
+        "eligible_ids_preserved": true,
+        "contradictions_preserved": true
+      }
+    },
+    {
+      "id": "alternative-supporting-artifacts",
+      "records": [
+        {
+          "source_record_id": "R10",
+          "source_id": "src-a",
+          "case_id": "case-10",
+          "county_folio": null,
+          "eligible": true,
+          "artifact_status": "MISSING_ARTIFACT",
+          "source_independence_class": "PRIMARY_ORIGIN",
+          "claim_id": "C10",
+          "conflicts": []
+        },
+        {
+          "source_record_id": "R11",
+          "source_id": "src-a",
+          "case_id": "case-10",
+          "county_folio": null,
+          "eligible": true,
+          "artifact_status": "HASH_MATCH",
+          "source_independence_class": "INDEPENDENT_PRIMARY",
+          "claim_id": "C10",
+          "conflicts": []
+        }
+      ],
+      "expected": {
+        "case_count": 1,
+        "cases_all_verified": 1,
+        "cases_without_claims": 0,
+        "claim_count": 1,
+        "claims_covered": 1,
+        "A_r": "1/2",
+        "A_c": "1/1",
+        "independent_origins": 1,
+        "eligible_ids_preserved": true,
+        "contradictions_preserved": true
+      }
+    },
+    {
+      "id": "independent-origins-and-contradiction-retention",
+      "records": [
+        {
+          "source_record_id": "R-X",
+          "source_id": "src-a",
+          "case_id": "case-11",
+          "county_folio": null,
+          "eligible": true,
+          "artifact_status": "HASH_MATCH",
+          "source_independence_class": "PRIMARY_ORIGIN",
+          "claim_id": "C11",
+          "conflicts": [7],
+          "contradiction_ref": 7
+        },
+        {
+          "source_record_id": "R-X",
+          "source_id": "src-a",
+          "case_id": "case-11",
+          "county_folio": null,
+          "eligible": true,
+          "artifact_status": "MISSING_ARTIFACT",
+          "source_independence_class": "PRIMARY_ORIGIN",
+          "claim_id": "C11",
+          "conflicts": [7],
+          "contradiction_ref": 7
+        },
+        {
+          "source_record_id": "R-Y",
+          "source_id": "src-c",
+          "case_id": "case-12",
+          "county_folio": null,
+          "eligible": false,
+          "artifact_status": "MISSING_ARTIFACT",
+          "source_independence_class": "INDEPENDENT_PRIMARY",
+          "claim_id": "C12",
+          "conflicts": []
+        }
+      ],
+      "expected": {
+        "case_count": 2,
+        "cases_all_verified": 1,
+        "cases_without_claims": 1,
+        "claim_count": 1,
+        "claims_covered": 1,
+        "A_r": "1/2",
+        "A_c": "1/2",
+        "independent_origins": 2,
+        "eligible_ids_preserved": true,
+        "contradictions_preserved": true
+      }
+    },
+    {
+      "id": "folio-split-case-denominator",
+      "records": [
+        {
+          "source_record_id": "R12",
+          "source_id": "miami_dade_early_stage",
+          "case_id": "case-13",
+          "county_folio": "alpha",
+          "eligible": true,
+          "artifact_status": "HASH_MATCH",
+          "source_independence_class": "PRIMARY_ORIGIN",
+          "claim_id": "C13",
+          "conflicts": []
+        },
+        {
+          "source_record_id": "R13",
+          "source_id": "miami_dade_early_stage",
+          "case_id": "case-13",
+          "county_folio": "beta",
+          "eligible": false,
+          "artifact_status": "HASH_MATCH",
+          "source_independence_class": "INDEPENDENT_PRIMARY",
+          "claim_id": "C14",
+          "conflicts": []
+        }
+      ],
+      "expected": {
+        "case_count": 2,
+        "cases_all_verified": 1,
+        "cases_without_claims": 1,
+        "claim_count": 1,
+        "claims_covered": 1,
+        "A_r": "1/1",
+        "A_c": "1/2",
+        "independent_origins": 1,
+        "eligible_ids_preserved": true,
+        "contradictions_preserved": true
+      }
+    },
+    {
+      "id": "lifecycle-folios-do-not-split-case",
+      "records": [
+        {
+          "source_record_id": "L1",
+          "source_id": "miami_dade_commercial_lifecycle",
+          "case_id": "case-14",
+          "county_folio": "alpha",
+          "eligible": true,
+          "artifact_status": "HASH_MATCH",
+          "source_independence_class": "PRIMARY_ORIGIN",
+          "claim_id": "C15",
+          "conflicts": []
+        },
+        {
+          "source_record_id": "L2",
+          "source_id": "miami_dade_commercial_lifecycle",
+          "case_id": "case-14",
+          "county_folio": "beta",
+          "eligible": true,
+          "artifact_status": "HASH_MATCH",
+          "source_independence_class": "INDEPENDENT_PRIMARY",
+          "claim_id": "C16",
+          "conflicts": []
+        }
+      ],
+      "expected": {
+        "case_count": 1,
+        "cases_all_verified": 1,
+        "cases_without_claims": 0,
+        "claim_count": 2,
+        "claims_covered": 2,
+        "A_r": "1/1",
+        "A_c": "1/1",
+        "independent_origins": 1,
+        "eligible_ids_preserved": true,
+        "contradictions_preserved": true
+      }
+    }
+  ]
+}
