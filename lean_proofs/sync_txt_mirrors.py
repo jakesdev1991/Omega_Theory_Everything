@@ -62,7 +62,7 @@ def sync(lean_dir: Path, txt_dir: Path) -> list[str]:
         mirror = txt_dir / name
         if mirror.exists() and mirror.read_bytes() == source.read_bytes():
             continue
-        txt_dir.mkdir(parents=True, exist_ok=True)
+        mirror.parent.mkdir(parents=True, exist_ok=True)
         mirror.write_bytes(source.read_bytes())
         changed.append(name)
     return changed
