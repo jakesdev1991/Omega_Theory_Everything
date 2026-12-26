@@ -69,7 +69,7 @@
       "name": "κ(Φ) = (1 + Φ)²/√(1 − Φ²)",
       "status": "identified",
       "evidence": "lean_proofs/RadialDilation.lean:kappaRequired",
-      "note": "Fixed by requiring the ℓ_P-based radial metric to reproduce the isotropic conformal factor. Identified, not derived: the requirement is a matching condition, and RadialDilation records that ℓ_P alone gives g_RR = (1−Φ²)² with negative quasi-local mass and no linear term."
+      "note": "Fixed by requiring the ℓ_P-based radial metric to reproduce the isotropic conformal factor. Identified, not derived: the requirement is a matching condition, and RadialDilation records that ℓ_P alone gives g_RR = (1−Φ²)² with negative quasi-local mass and no linear term. RadialDilation also records the stricter areal requirement `kappaInverseLpSq`, κ(Φ) = κ∞/(1−Φ²). Local 1D spin-chain correlators are ruled out as its origin: the inhomogeneous COD Ising (PR #206) and inverted critical/gapped (PR #208) diagnostics both give logarithmic spin decay, and a local BdG gap only tracks the hand-tuned field h(r). Any future Q-region model must derive κ(Φ) from saturated channel capacity / tensor-network depth on a uniform-coupling substrate, not by tuning h(r) or J(r) by hand."
     },
     {
       "id": "phi-star",
@@ -133,7 +133,7 @@
       "name": "The macroscopic spatial metric from Φ",
       "status": "undetermined",
       "evidence": "Omega_Theory_v4.0_Technical.md#7",
-      "note": "The explicit Markov and entangled-chain diagnostics both show a decay-rate trend opposite to the Schwarzschild-required trend. Neither is a continuum derivation, and the ledger records both as Open."
+      "note": "The explicit Markov and entangled-chain diagnostics both show a decay-rate trend opposite to the Schwarzschild-required trend. Neither is a continuum derivation, and the ledger records both as Open. Local 1D spin-chain correlators are ruled out as the origin of the inverse-square κ requirement (PR #208, 1D spin-chain logarithmic ceiling no-go); future Q-region models must derive κ(Φ) = κ∞/(1−Φ²) from saturated channel capacity / tensor-network depth on a uniform-coupling substrate rather than tuning h(r) or J(r) by hand. The macroscopic metric remains undetermined."
     },
     {
       "id": "photon-mass",
