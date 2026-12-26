@@ -9,9 +9,9 @@
     "derived": "Proved from lower layers with no remaining freedom."
   },
   "//open": "`undetermined`, `chosen` and `identified` are the OPEN statuses: the distance between here and a TOE is that list. `postulate` items are counted separately -- they are the assumptions, not the gaps.",
-  "//ratchet": "max_open and max_carried_laws may only be lowered. Raising one is allowed but must be a visible diff with a stated reason, exactly like carrier_cap in lean_proofs/statement_audit.json.",
+  "//ratchet": "max_open and max_carried_laws may only be lowered. Raising one is allowed but must be a visible diff with a stated reason, exactly like carrier_cap in lean_proofs/statement_audit.json. Raised 2026-12-25: max_open 14 -> 15 because the shell-capacity self-consistency attempt did not close and adds the undetermined `phi-r-dictionary` row.",
   "ratchet": {
-    "max_open": 14,
+    "max_open": 15,
     "max_carried_laws": 16
   },
   "items": [
@@ -134,6 +134,14 @@
       "status": "undetermined",
       "evidence": "Omega_Theory_v4.0_Technical.md#7",
       "note": "The explicit Markov and entangled-chain diagnostics both show a decay-rate trend opposite to the Schwarzschild-required trend. Neither is a continuum derivation, and the ledger records both as Open."
+    },
+    {
+      "id": "phi-r-dictionary",
+      "kind": "dictionary",
+      "name": "Φ(r)² = r_s/r (areal-gauge lapse dictionary)",
+      "status": "undetermined",
+      "evidence": "docs/research/PHI_R_SELF_CONSISTENCY.md#where-it-breaks",
+      "note": "Attempted self-consistency from shell area-law capacity S ~ 4πr² does not close: direct matching gives Φ² = 1 − R²/r_s² (no real value on the exterior), ratio matching gives r_s²/R² or r_s²/(R²+r_s²), and redshifted matching fails; the target is equivalent to identifying ℓ_P(Φ)/ℓ_P0 with the Schwarzschild lapse, which is a dictionary, not a derivation. Requires a microscopic Φ functional and a derived shell-to-metric map. Exploratory; not physics-validated."
     },
     {
       "id": "photon-mass",
