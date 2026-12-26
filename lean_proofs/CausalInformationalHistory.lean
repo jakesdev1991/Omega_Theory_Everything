@@ -480,9 +480,10 @@ theorem descendant_can_still_manifest_an_ordinary_difference :
 
 theorem descendant_still_has_information_capacity :
     limitedDescendantPerspective.consciousnessCapacity := by
-  apply Perspective.consciousnessCapacity_of_manifestsDifference
-  · decide
-  · exact descendant_can_still_manifest_an_ordinary_difference
+  exact Perspective.consciousnessCapacity_of_manifestsDifference
+    limitedDescendantPerspective
+    (left := .quantumOutcomeZero) (right := .ordinaryRecord) (by decide)
+    descendant_can_still_manifest_an_ordinary_difference
 
 theorem descendant_has_causal_inheritance_without_effective_outcome_connection :
     grandfatherDescendantHistory.causalInheritance

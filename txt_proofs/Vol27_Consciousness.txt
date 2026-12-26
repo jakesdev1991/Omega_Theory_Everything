@@ -38,14 +38,23 @@ abbrev ConsciousInformationCapacity
 records do not imply effective informational connection when the perspective
 cannot resolve the outcome distinction. -/
 theorem descendant_causal_without_effective_outcome_connection :
-    CausalInformation.Example.descendant_has_causal_inheritance_without_effective_outcome_connection :=
+    CausalInformation.grandfatherDescendantHistory.causalInheritance
+      .grandfatherExperiment .descendantPerspective ∧
+    CausalInformation.grandfatherDescendantHistory.signalAvailable
+      .grandfatherExperiment .descendantPerspective .quantumOutcomeZero ∧
+    CausalInformation.grandfatherDescendantHistory.signalAvailable
+      .grandfatherExperiment .descendantPerspective .quantumOutcomeOne ∧
+    ¬ CausalInformation.grandfatherDescendantHistory.effectiveInformationConnection
+      CausalInformation.limitedDescendantPerspective
+      .grandfatherExperiment .descendantPerspective
+      .quantumOutcomeZero .quantumOutcomeOne :=
   CausalInformation.Example.descendant_has_causal_inheritance_without_effective_outcome_connection
 
 /-- The limited descendant still has information capacity for a different,
 ordinary distinction; the model's limitation is specific to the subtle
 quantum-outcome records, not a claim of global incapacity. -/
 theorem descendant_retains_and_communicates_other_information :
-    CausalInformation.Example.descendant_still_has_information_capacity :=
+    CausalInformation.limitedDescendantPerspective.consciousnessCapacity :=
   CausalInformation.Example.descendant_still_has_information_capacity
 
 -- The retired legacy theorems `integrated_information_pos` and

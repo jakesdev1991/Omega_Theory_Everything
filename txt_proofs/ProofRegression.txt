@@ -756,26 +756,81 @@ information. The descendant counterexample includes signal availability and
 still does not obtain an effective outcome connection; an alien's archive
 acquisition is modeled separately. -/
 
-example : OmegaProtocol.CausalInformation.Example.descendant_equates_outcomes_in_his_perspective :=
-  OmegaProtocol.CausalInformation.Example.descendant_equates_outcomes_in_his_perspective
+open OmegaProtocol.CausalInformation OmegaProtocol.CausalInformation.Example in
+example :
+    limitedDescendantPerspective.perspectiveEquivalent
+      .quantumOutcomeZero .quantumOutcomeOne :=
+  descendant_equates_outcomes_in_his_perspective
 
-example : OmegaProtocol.CausalInformation.Example.descendant_has_causal_inheritance_without_effective_outcome_connection :=
-  OmegaProtocol.CausalInformation.Example.descendant_has_causal_inheritance_without_effective_outcome_connection
+open OmegaProtocol.CausalInformation OmegaProtocol.CausalInformation.Example in
+example :
+    grandfatherDescendantHistory.causalInheritance
+      .grandfatherExperiment .descendantPerspective ∧
+    grandfatherDescendantHistory.signalAvailable
+      .grandfatherExperiment .descendantPerspective .quantumOutcomeZero ∧
+    grandfatherDescendantHistory.signalAvailable
+      .grandfatherExperiment .descendantPerspective .quantumOutcomeOne ∧
+    ¬ grandfatherDescendantHistory.effectiveInformationConnection
+      limitedDescendantPerspective .grandfatherExperiment .descendantPerspective
+      .quantumOutcomeZero .quantumOutcomeOne :=
+  descendant_has_causal_inheritance_without_effective_outcome_connection
 
-example : OmegaProtocol.CausalInformation.Example.descendant_still_has_information_capacity :=
-  OmegaProtocol.CausalInformation.Example.descendant_still_has_information_capacity
+open OmegaProtocol.CausalInformation OmegaProtocol.CausalInformation.Example in
+example :
+    limitedDescendantPerspective.consciousnessCapacity :=
+  descendant_still_has_information_capacity
 
-example : OmegaProtocol.CausalInformation.Example.alien_has_records_without_inherited_lineage :=
-  OmegaProtocol.CausalInformation.Example.alien_has_records_without_inherited_lineage
+open OmegaProtocol.CausalInformation OmegaProtocol.CausalInformation.Example in
+example :
+    ¬ grandfatherDescendantHistory.causalInheritance
+        .grandfatherExperiment .alienDiscovery ∧
+    grandfatherDescendantHistory.signalAvailable
+        .grandfatherExperiment .alienDiscovery .quantumOutcomeZero ∧
+    grandfatherDescendantHistory.signalAvailable
+        .grandfatherExperiment .alienDiscovery .quantumOutcomeOne ∧
+    grandfatherDescendantHistory.effectiveInformationConnection alienPerspective
+        .grandfatherExperiment .alienDiscovery
+        .quantumOutcomeZero .quantumOutcomeOne :=
+  alien_has_records_without_inherited_lineage
 
-example : OmegaProtocol.CausalInformation.Example.decoding_does_not_guarantee_retention :=
-  OmegaProtocol.CausalInformation.Example.decoding_does_not_guarantee_retention
+open OmegaProtocol.CausalInformation OmegaProtocol.CausalInformation.Example in
+example :
+    retentionLossPerspective.distinguishes
+        .quantumOutcomeZero .quantumOutcomeOne ∧
+    ¬ retentionLossPerspective.retainsDifference
+        .quantumOutcomeZero .quantumOutcomeOne ∧
+    ¬ retentionLossPerspective.manifestsDifference
+        .quantumOutcomeZero .quantumOutcomeOne :=
+  decoding_does_not_guarantee_retention
 
-example : OmegaProtocol.CausalInformation.Example.retention_does_not_guarantee_communication :=
-  OmegaProtocol.CausalInformation.Example.retention_does_not_guarantee_communication
+open OmegaProtocol.CausalInformation OmegaProtocol.CausalInformation.Example in
+example :
+    communicationLossPerspective.distinguishes
+        .quantumOutcomeZero .quantumOutcomeOne ∧
+    communicationLossPerspective.retainsDifference
+        .quantumOutcomeZero .quantumOutcomeOne ∧
+    ¬ communicationLossPerspective.communicatesDifference
+        .quantumOutcomeZero .quantumOutcomeOne ∧
+    ¬ communicationLossPerspective.manifestsDifference
+        .quantumOutcomeZero .quantumOutcomeOne :=
+  retention_does_not_guarantee_communication
 
-example : OmegaProtocol.CausalInformation.Example.descendant_outcome_records_via_inherited_route :=
-  OmegaProtocol.CausalInformation.Example.descendant_outcome_records_via_inherited_route
+open OmegaProtocol.CausalInformation OmegaProtocol.CausalInformation.Example in
+example :
+    grandfatherDescendantHistory.signalAvailableVia
+        .grandfatherExperiment .descendantPerspective .quantumOutcomeZero
+        .inheritedRecord ∧
+    grandfatherDescendantHistory.signalAvailableVia
+        .grandfatherExperiment .descendantPerspective .quantumOutcomeOne
+        .inheritedRecord :=
+  descendant_outcome_records_via_inherited_route
 
-example : OmegaProtocol.CausalInformation.Example.alien_outcome_records_via_archive_route :=
-  OmegaProtocol.CausalInformation.Example.alien_outcome_records_via_archive_route
+open OmegaProtocol.CausalInformation OmegaProtocol.CausalInformation.Example in
+example :
+    grandfatherDescendantHistory.signalAvailableVia
+        .grandfatherExperiment .alienDiscovery .quantumOutcomeZero
+        .archiveAccess ∧
+    grandfatherDescendantHistory.signalAvailableVia
+        .grandfatherExperiment .alienDiscovery .quantumOutcomeOne
+        .archiveAccess :=
+  alien_outcome_records_via_archive_route

@@ -87,11 +87,29 @@ The next two statements are re-exports of the signal-processing toy case in
 channel above. -/
 
 theorem descendant_inherits_history_without_effective_outcome_connection :
-    CausalInformation.Example.descendant_has_causal_inheritance_without_effective_outcome_connection :=
+    CausalInformation.grandfatherDescendantHistory.causalInheritance
+      .grandfatherExperiment .descendantPerspective ∧
+    CausalInformation.grandfatherDescendantHistory.signalAvailable
+      .grandfatherExperiment .descendantPerspective .quantumOutcomeZero ∧
+    CausalInformation.grandfatherDescendantHistory.signalAvailable
+      .grandfatherExperiment .descendantPerspective .quantumOutcomeOne ∧
+    ¬ CausalInformation.grandfatherDescendantHistory.effectiveInformationConnection
+      CausalInformation.limitedDescendantPerspective
+      .grandfatherExperiment .descendantPerspective
+      .quantumOutcomeZero .quantumOutcomeOne :=
   CausalInformation.Example.descendant_has_causal_inheritance_without_effective_outcome_connection
 
 theorem alien_acquires_archive_record_without_inherited_lineage :
-    CausalInformation.Example.alien_has_records_without_inherited_lineage :=
+    ¬ CausalInformation.grandfatherDescendantHistory.causalInheritance
+        .grandfatherExperiment .alienDiscovery ∧
+    CausalInformation.grandfatherDescendantHistory.signalAvailable
+        .grandfatherExperiment .alienDiscovery .quantumOutcomeZero ∧
+    CausalInformation.grandfatherDescendantHistory.signalAvailable
+        .grandfatherExperiment .alienDiscovery .quantumOutcomeOne ∧
+    CausalInformation.grandfatherDescendantHistory.effectiveInformationConnection
+        CausalInformation.alienPerspective
+        .grandfatherExperiment .alienDiscovery
+        .quantumOutcomeZero .quantumOutcomeOne :=
   CausalInformation.Example.alien_has_records_without_inherited_lineage
 
 -- ============================================================

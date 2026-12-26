@@ -11,9 +11,9 @@
       "sha256": "80c0283f63b61a1c4502003f9a28b979584bab29c1b368553b998411008d1dc5"
     },
     "CausalInformationalHistory.lean": {
-      "code_lines": 374,
+      "code_lines": 375,
       "declarations": 51,
-      "sha256": "6de8b7a529a50e3027a0c258b94a96747c6cc816ffaaca4103c3abda7d45b8d9"
+      "sha256": "d816a8ff546359a5d1deff4990630b90372ff00ac6e21995341383f5d9d13cdf"
     },
     "DynamicCODScale.lean": {
       "code_lines": 86,
@@ -81,9 +81,9 @@
       "sha256": "11da4f457268a346cc64edcf9df12c4a99c3bbb54c4d3daa4253991a4501b1e7"
     },
     "ProofRegression.lean": {
-      "code_lines": 555,
+      "code_lines": 610,
       "declarations": 4,
-      "sha256": "76772ec2bad6705cf953e8005cdde4e55e57e7c39b6295babce8bf9949b8d57a"
+      "sha256": "07bd106f51eaa448b1010c219907540dde25abc577241fdbacb706ceb758e083"
     },
     "QRegionChannel.lean": {
       "code_lines": 109,
@@ -226,9 +226,9 @@
       "sha256": "6d34f48acea81911566a883bd5d38f2a3e6e8045beb205b3cdd4191d5e8fe4aa"
     },
     "Vol23_MeasurementProblem.lean": {
-      "code_lines": 104,
+      "code_lines": 122,
       "declarations": 25,
-      "sha256": "a92ba65e8fbe73190845350472ed58f6b9e0fedad0cdeaf83eca63122702ace9"
+      "sha256": "2966655988280cf9c3791185d7aeed9ca4583825d393fa32d349158a6ba5f4c4"
     },
     "Vol24_NonLocality.lean": {
       "code_lines": 104,
@@ -246,9 +246,9 @@
       "sha256": "f322978bc2d84ae784b3e33bddf33878880b43d1f69df375150aa3818a0388dd"
     },
     "Vol27_Consciousness.lean": {
-      "code_lines": 70,
+      "code_lines": 79,
       "declarations": 18,
-      "sha256": "2e3f6744f0af183a4954c4834f6459d3771b517758a7a4ca337a36b860e6ff8f"
+      "sha256": "0c4b77bf6d59ac4c1b0b4f7d628b1d6fc4d93a6a6ee125960fe4fda04decfd6b"
     },
     "Vol28_EvolutionaryAlgorithms.lean": {
       "code_lines": 48,
