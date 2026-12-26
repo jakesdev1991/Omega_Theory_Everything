@@ -85,6 +85,7 @@ lean_lib ToE where
     `LogCorrelationMetric,
     `RadialMetric,
     `RadialDilation,
+    `RadialGeometry,
     `SGBZeroMode,
     `QRegionCoupling
   ]

@@ -100,6 +100,11 @@
       "declarations": 34,
       "sha256": "3b8bade5d2fe919c5a08184eb939462550a209749bfdc5144eedee70bc4ab5d9"
     },
+    "RadialGeometry.lean": {
+      "code_lines": 165,
+      "declarations": 24,
+      "sha256": "df8a9f23d05fbc4dfb7084cc829efab3571e4f40a4d1ffeee87352301737d139"
+    },
     "RadialMetric.lean": {
       "code_lines": 121,
       "declarations": 17,
@@ -111,9 +116,9 @@
       "sha256": "67e501843c0ecb4e1ce2abbd1a4b1a062c21ed1a137eee8c9af02fbed5b085f9"
     },
     "ToE.lean": {
-      "code_lines": 76,
+      "code_lines": 77,
       "declarations": 0,
-      "sha256": "e4801d5e1bb00baf3ba9839a4c6579c27b7b1003c88ced216f74cc3622aea8ea"
+      "sha256": "6692abdc808243a3b0111e1b6982f7faedcf2212322d602015e5fd814b3addf9"
     },
     "Vol01_ClassicalMechanics.lean": {
       "code_lines": 194,
@@ -386,9 +391,9 @@
       "sha256": "d1980386920266028639c9bceea72f0fd0f2aeb90b0f8f2ca52e53a7d215d75e"
     },
     "lakefile.lean": {
-      "code_lines": 86,
+      "code_lines": 87,
       "declarations": 0,
-      "sha256": "0ab7430319ed0f9eb3e728dd55a547f01ff64fa2997256e3464b6b013fd3106b"
+      "sha256": "a201ee9fed63ca16ac623867ac3021405ac26aad2d46d08b8457bc238121bd75"
     }
   },
   "version": 1
