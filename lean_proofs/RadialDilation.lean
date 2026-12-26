@@ -32,6 +32,14 @@ Sim7 checks numerically:
 3. **Bridge** (`dilation_reconciliation`). One conjunction stating that on
    `(0, 1)`, `ℓ_P` alone contracts while `ℓ_P·κ` dilates — microscopic
    contraction and macroscopic dilation are compatible.
+4. **Areal inverse-square requirement** (`kappaInverseLpSq`). In the COD
+   `Φ = √(r_s/r)` dictionary used by the finite-chain benchmark, areal
+   Schwarzschild `√g_rr = (1-Φ²)^(-1/2)` through the two-factor law
+   `√g_rr = ℓ_P(Φ)·κ(r)/κ∞` requires exactly
+   `κ(r) = κ∞·ℓ_P(Φ)⁻²`: the correlation length must vanish at the horizon
+   (`ξ ∝ ℓ_P² = 1-Φ²`), not diverge. `kappaInverseLpSq_eq` gives the rational
+   form `κ∞/(1-Φ²)` and `sqrt_gRR_inverse_lp_sq` shows the two-factor product
+   returns the areal value `1/(1-Φ²)`.
 
 ## Model assumptions (stated, not derived)
 * The `Φ` convention and canonical profile are those of `DynamicCODScale`
@@ -68,6 +76,13 @@ noncomputable def misnerSharpLPOnly (R Φ : ℝ) : ℝ :=
 Schwarzschild through the two-factor law: `(1+Φ)²/√(1-Φ²)`. See §5. -/
 noncomputable def kappaRequired (Φ : ℝ) : ℝ :=
   (1 + Φ) ^ 2 / Real.sqrt (1 - Φ ^ 2)
+
+/-- Correlation-decay rate required by the areal COD dictionary, in units of
+the baseline `κ∞`: `κ(r) = κ∞ / ℓ_P(Φ)²`. With `√g_rr = ℓ_P(Φ)·κ(r)/κ∞`,
+the areal Schwarzschild value `√g_rr = 1/√(1-Φ²)` requires this exact scaling
+(`sqrt_gRR_inverse_lp_sq`). -/
+noncomputable def kappaInverseLpSq (κ Φ : ℝ) : ℝ :=
+  κ / lpRatio Φ ^ 2
 
 /-- Isotropic conformal factor `(1+Φ)²`: the two-factor product `ℓ_P·κ`
 reproduces exactly this (`kappa_lp_product`). -/
@@ -174,6 +189,49 @@ theorem lpRatio_quadratic_deviation (Φ : ℝ) (hΦ : Φ ^ 2 < 1) :
   ring
 
 /-! ## 2. Reconciliation: the required `κ` dilates -/
+
+/-- The COD rendering ratio squares to `1-Φ²` on the physical range. -/
+theorem lpRatio_sq (Φ : ℝ) (hΦ : Φ ^ 2 < 1) : lpRatio Φ ^ 2 = 1 - Φ ^ 2 := by
+  unfold lpRatio
+  exact Real.sq_sqrt (by linarith)
+
+/-- The COD rendering ratio is strictly positive on `Φ² < 1`. -/
+theorem lpRatio_pos (Φ : ℝ) (hΦ : Φ ^ 2 < 1) : 0 < lpRatio Φ := by
+  unfold lpRatio
+  exact Real.sqrt_pos.mpr (by linarith)
+
+/-- **Inverse-square law.** `κ(r)·ℓ_P(Φ)² = κ∞`: the required decay rate is
+proportional to the inverse square of the rendering scale. -/
+theorem kappaInverseLpSq_mul_lp_sq (κ Φ : ℝ) (hΦ : Φ ^ 2 < 1) :
+    kappaInverseLpSq κ Φ * lpRatio Φ ^ 2 = κ := by
+  unfold kappaInverseLpSq
+  exact div_mul_cancel₀ κ (pow_ne_zero 2 (ne_of_gt (lpRatio_pos Φ hΦ)))
+
+/-- Rational form `κ(r) = κ∞/(1-Φ²)`, equivalent to `κ∞·ℓ_P(Φ)⁻²`. -/
+theorem kappaInverseLpSq_eq (κ Φ : ℝ) (hΦ : Φ ^ 2 < 1) :
+    kappaInverseLpSq κ Φ = κ / (1 - Φ ^ 2) := by
+  unfold kappaInverseLpSq
+  rw [lpRatio_sq Φ hΦ]
+
+/-- The inverse-square requirement is strictly positive for positive baseline. -/
+theorem kappaInverseLpSq_pos (κ Φ : ℝ) (hκ : 0 < κ) (hΦ : Φ ^ 2 < 1) :
+    0 < kappaInverseLpSq κ Φ := by
+  unfold kappaInverseLpSq
+  exact div_pos hκ (pow_pos (lpRatio_pos Φ hΦ) 2)
+
+/-- **Areal reconstruction.** Substituting `κ(r) = κ∞·ℓ_P(Φ)⁻²` into the
+two-factor law `√g_rr = ℓ_P(Φ)·κ(r)/κ∞` gives `g_rr = 1/(1-Φ²)`, the areal
+Schwarzschild component in the `Φ = √(r_s/r)` dictionary. -/
+theorem sqrt_gRR_inverse_lp_sq (κ Φ : ℝ) (hκ : κ ≠ 0) (hΦ : Φ ^ 2 < 1) :
+    (lpRatio Φ * kappaInverseLpSq κ Φ / κ) ^ 2 = 1 / (1 - Φ ^ 2) := by
+  have hpos := lpRatio_pos Φ hΦ
+  have hne : lpRatio Φ ≠ 0 := ne_of_gt hpos
+  have hsq := lpRatio_sq Φ hΦ
+  have hleft : lpRatio Φ * kappaInverseLpSq κ Φ / κ = 1 / lpRatio Φ := by
+    unfold kappaInverseLpSq
+    field_simp [hκ, hne]
+  rw [hleft, ← hsq]
+  field_simp [hne]
 
 /-- The required decay rate is strictly positive on `Φ² < 1`. -/
 theorem kappaRequired_pos (Φ : ℝ) (hΦ : Φ ^ 2 < 1) :
