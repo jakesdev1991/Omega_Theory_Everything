@@ -96,9 +96,9 @@
       "sha256": "04bcd6df91fe16aaecad3d454e009e9ff81c713fa545d2343ef43c5e14c5b1c6"
     },
     "RadialDilation.lean": {
-      "code_lines": 174,
-      "declarations": 27,
-      "sha256": "0cd186fc2f0eb4e2b622ac418b580e6cb2912da6bf8a4bbd188745a434eeff20"
+      "code_lines": 204,
+      "declarations": 34,
+      "sha256": "3b8bade5d2fe919c5a08184eb939462550a209749bfdc5144eedee70bc4ab5d9"
     },
     "RadialMetric.lean": {
       "code_lines": 121,
