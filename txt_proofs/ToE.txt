@@ -72,5 +72,6 @@ import RadialMetric
 import LogCorrelationMetric
 import ProofRegression
 import RadialDilation
+import RadialGeometry
 import SGBZeroMode
 import QRegionCoupling

@@ -72,7 +72,7 @@ $$\boxed{\;h_{ij}=\ell_P(\Phi)^2\,\gamma_{ij},\qquad g_{rr}=\ell_P(\Phi)^2\,\kap
 2. **Reconciliation.** $\ell_P\to0$ and $g_{rr}\to\infty$ are compatible if and only if $\kappa$ grows faster than $1/\ell_P$. With uniform decay ($\kappa$ constant) the canonical profile can only contract. Uniform decay is the implicit assumption in Sim5's `physical_x = cumsum(local_l_p)`. *(Formal anchor, added 2026-10-20: this reconciliation, and the identification of the dilation ratio with the COD ratio, are formalised in lean_proofs/RadialDilation.lean as `dilation_reconciliation` and `lpRatio_eq_cod_ratio`, with the deviation of the ratio from its quadratic approximation in `lpRatio_quadratic_deviation`.)*
 3. **Local dilation criterion.** For a conformally flat metric $h=\Omega^2(d\rho^2+\rho^2d\Omega^2)$ with $\Omega=\ell_P\kappa/(\ell_{P0}\kappa_0)$, the areal radius is $R=\Omega\rho$ and $g_{RR}=(1+d\ln\Omega/d\ln\rho)^{-2}$. With $\Phi$ decreasing outward, areal-gauge dilation ($g_{RR}>1$) needs
    $$\frac{d\ln\kappa}{d\Phi}>-\frac{d\ln\ell_P}{d\Phi}=\frac{\Phi}{1-\Phi^2},$$
-   together with $d\ln\Omega/d\ln\rho>-2$ (no throat). The same function $\Phi/(1-\Phi^2)$ sets the golden-ratio bottleneck (§8), where it equals 1.
+   together with $d\ln\Omega/d\ln\rho>-1$ (no throat). *(Corrected 2026-12-26: this read $>-2$. $R'=\Omega(1+d\ln\Omega/d\ln\rho)$ vanishes at slope $-1$, which the Schwarzschild dictionary reaches at $\Phi=1$. Between $-2$ and $-1$ the formula still gives $g_{RR}>1$, but $R$ decreases outward, beyond the throat. Lean: `areal_deriv_eq_zero_iff` and `gRR_gt_one_iff` in lean_proofs/RadialGeometry.lean.)* The same function $\Phi/(1-\Phi^2)$ sets the golden-ratio bottleneck (§8), where it equals 1.
 
 ## 4. [Derived] $\ell_P(\Phi)$ alone cannot produce attraction
 
@@ -95,7 +95,7 @@ This is the quantitative content of the §2.2 remark that the two forms "point i
 
 **Reading.** $\sqrt{1-\Phi^2}$ can serve as a *microscopic resolution scale*, but not as the macroscopic metric. The information metric $\gamma$ has to supply the mass.
 
-**Formal anchor (Lean 4, added 2026-10-20).** Every row of the table above is formalised in lean_proofs/RadialDilation.lean: the contraction is `gRR_lpOnly_le_one` (with `gRR_lpOnly_eq_one_imp` and `gRR_lpOnly_zero` characterising the boundary cases), and the negative Misner–Sharp mass is `misnerSharpLPOnly_neg` (with `misnerSharpLPOnly_zero`). These are formal statements under the section's stated setting; they do not derive the required information metric.
+**Formal anchor (Lean 4, added 2026-10-20, corrected 2026-12-26).** An earlier version said every row of the table is formalised; the energy-density row is not (it is checked in SymPy), and the areal-radius endpoint is not stated as a theorem. lean_proofs/RadialGeometry.lean derives $g_{RR}$ by differentiating $R(\rho)$ (`gRR_lpOnly_derived`), proves the zero ADM mass as a limit (`admMass_lpOnly`), and proves the general form $M_{\rm ADM}=f'(0)A$ (`admFlux_tendsto`). In lean_proofs/RadialDilation.lean, where $g_{RR}$ is a definition, the contraction is `gRR_lpOnly_le_one` (with `gRR_lpOnly_eq_one_imp` and `gRR_lpOnly_zero` characterising the boundary cases), and the negative Misner–Sharp mass is `misnerSharpLPOnly_neg` (with `misnerSharpLPOnly_zero`). These are formal statements under the section's stated setting; they do not derive the required information metric.
 
 ## 5. [Identified] What GR demands: Schwarzschild written in $\Phi$
 
@@ -137,6 +137,14 @@ The same $\gamma$ has two readings, depending on how Q-regions are placed:
 Which reading holds depends on what $\Phi$ counts. At present $\Phi$ is defined only verbally ("local density of shared correlations"). Defining it as a functional of the same $I_{ij}$ that define $K$ would fix $\kappa(\Phi)$ and turn this section into a derivation.
 
 **Remark: a coordinate-dependent identity.** In this dictionary $N\psi^2=1-\Phi^2=(\ell_P/\ell_{P0})^2$ exactly. Equivalently, the canonical profile is $\ell_{P0}\,\psi\sqrt N$, and $(\ell_P/\ell_{P0})^4=-g_{tt}\,g_{\rho\rho}$ in isotropic coordinates. In areal coordinates the corresponding product is identically 1. So this is at most a hint about which radial labelling a Q-region lattice might realise; it is not evidence for the profile.
+
+**Two labels, one symbol (added 2026-12-26).** `kappaInverseLpSq` and the two inhomogeneous-chain diagnostics (`research/inhomogeneous_cod_tfim.py`, `research/inverted_critical_gapped_mapping.py`) use a different, areal label $\Phi_a=\sqrt{r_s/R}$. On the same exterior it is related to this section's isotropic $\Phi$ by
+$$\Phi_a=\frac{2\sqrt\Phi}{1+\Phi},\qquad 1-\Phi_a^2=\Big(\frac{1-\Phi}{1+\Phi}\Big)^2=N^2,$$
+and the two agree only at $\Phi=0$ and $\Phi=1$ (`arealPhi_eq_self_iff`). Consequences:
+
+- $\kappa/\kappa_0=(1+\Phi)^2/\sqrt{1-\Phi^2}$ (per unit $\rho$) and $\kappa/\kappa_\infty=1/(1-\Phi_a^2)$ (per unit $R$) are requirements in two dictionaries. Neither is a stricter form of the other, and a model must fix which $\Phi$ it computes before being tested against either.
+- Applying $\ell_P=\ell_{P0}\sqrt{1-\Phi^2}$ to both labels gives two different physical scales at the same point.
+- $\Phi_a$ is not harmonic on the flat background: $\nabla^2 r^{-1/2}=-\tfrac14r^{-5/2}$. The zero ADM mass of §4 is specific to the harmonic label. With $\Phi_a$ and uniform decay in $R$, $g_{RR}=1-r_s/R$, whose far field has mass $-M$.
 
 **Other dictionaries.** The functional form of $g_{rr}(\Phi)$ depends on the dictionary, which is exactly the part not yet derived:
 
@@ -184,7 +192,7 @@ Caveat: the bound constrains $\dot\Phi$ only. For the metric $Cg+D\,d\Phi\,d\Phi
 3. Derive the transverse/areal structure from Q-region data, e.g. a specified state family and correlations across shells. The Schwarzschild identities are comparison targets; they must not be imposed as the answer to the derivation.
 4. Keep three roles for $\Phi$ distinct: a minimally coupled matter scalar, a coordinate-dependent metric label, and a gravitational scalar degree of freedom. The first has a conditional GR branch but no nonconstant static hair under the stated convex-potential assumptions. The curvature-coupled Gauss–Bonnet branch is the provisional next-test model and has a linear s-wave zero-mode test, but no nonlinear solution or Q-region derivation; see [`docs/research/COVARIANT_COMPLETION_AND_TEST_GATE.md`](docs/research/COVARIANT_COMPLETION_AND_TEST_GATE.md) and [`docs/research/GAUSS_BONNET_SCALARIZATION.md`](docs/research/GAUSS_BONNET_SCALARIZATION.md). This is a workflow choice only; the fundamental ontology and any non-double-counting map remain open.
 5. **Formalization completed, subject to the Lean audit.** `lean_proofs/RadialMetric.lean` contains the golden-ratio inequality, conditional finite-chain result, and $\Phi$-form Schwarzschild identities. These are mathematical results under their encoded assumptions, not a physical derivation.
-6. `lean_proofs/RadialDilation.lean` formalizes the $\ell_P$-only obstruction and consequences of imposing the Schwarzschild-required $\kappa$. Kernel checking verifies those formal consequences; it does not derive the required $\kappa$ from Q-regions.
+6. `lean_proofs/RadialDilation.lean` formalizes the $\ell_P$-only obstruction and consequences of imposing the Schwarzschild-required $\kappa$. Kernel checking verifies those formal consequences; it does not derive the required $\kappa$ from Q-regions. `lean_proofs/RadialGeometry.lean` (added 2026-12-26) derives both areal components from the conformal factor and evaluates both ADM masses ($0$ and $2A=M$); conformal flatness and $\Phi=A/\rho$ remain inputs.
 7. Before claiming an observational prediction, choose a covariant model, recover GR in its tested regime, derive a parameter-fixed observable, and preregister an independent-data test. No such Omega prediction is currently ready; the gate and required registration fields are in the covariant-completion note.
 
 ## References

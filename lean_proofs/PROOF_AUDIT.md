@@ -6,6 +6,15 @@ The full pinned Lean build and the selected transitive kernel-axiom audit have
 now **passed in GitHub CI**. This does not certify physical interpretations or
 semantic non-vacuity. Earlier pass-status notes below are historical.
 
+**Radial geometry and build repair, 2026-12-26.** The 2026-12-16 update below
+did not compile: `CausalInformationalHistory.lean`, Vol23, Vol27 and
+`ProofRegression.lean` had elaboration errors, so `main` had no passing Lean
+build from that merge until this repair. `RadialGeometry.lean` is new: it
+derives both areal components from the conformal factor, proves the ADM limit
+`f'(0) A`, and shows that the isotropic and areal `Φ` labels differ. Conformal
+flatness, `Φ = A/ρ` and the specialised ADM integrand remain inputs. The full
+build and kernel audit were run locally on the pinned toolchain.
+
 **Observer-relative model update, 2026-12-16.** The current branch adds
 `CausalInformationalHistory.lean` and revises Vol23/Vol27/OmegaProtocol to
 separate inherited lineage, signal availability, and perspective-specific

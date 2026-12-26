@@ -188,6 +188,34 @@ def check_conformal_radial_identity() -> CheckResult:
 # ---------------------------------------------------------------------------
 
 
+def check_throat_and_phi_labels() -> CheckResult:
+    """Throat at log-slope -1, and the isotropic/areal Phi relation (Radial 3, 5)."""
+    rho, a, r = sp.symbols("rho A r", positive=True)
+    phi = a / rho
+    omega = (1 + phi) ** 2
+    slope = sp.simplify(rho * sp.diff(omega, rho) / omega)
+    areal = omega * rho
+    throat = sp.solve(sp.diff(areal, rho), rho)
+    throat_ok = throat == [a] and slope.subs(rho, a) == -1
+
+    phi_areal_sq = 4 * a / areal
+    lapse_sq = ((1 - phi) / (1 + phi)) ** 2
+    label_ok = sp.simplify(1 - phi_areal_sq - lapse_sq) == 0
+    x = sp.symbols("x", nonnegative=True)
+    fixed = sp.solveset(4 * x - x**2 * (1 + x) ** 2, x, sp.Interval(0, sp.oo))
+    fixed_ok = fixed == sp.FiniteSet(0, 1)
+
+    laplacian = sp.diff(r**2 * sp.diff(r ** sp.Rational(-1, 2), r), r) / r**2
+    harmonic_ok = sp.simplify(laplacian + r ** sp.Rational(-5, 2) / 4) == 0
+    passed = throat_ok and label_ok and fixed_ok and harmonic_ok
+    return CheckResult(
+        "throat slope and isotropic/areal Phi labels",
+        passed,
+        f"throat={throat_ok}, 1-Phi_a^2=N^2: {label_ok}, "
+        f"labels agree only at 0,1: {fixed_ok}, Phi_a not harmonic: {harmonic_ok}",
+    )
+
+
 def check_golden_bottleneck() -> CheckResult:
     p = sp.symbols("Phi", real=True)
     phi_star = (sp.sqrt(5) - 1) / 2
@@ -594,6 +622,7 @@ CHECKS: list[Callable[[], CheckResult]] = [
     check_isotropic_schwarzschild,
     check_lichnerowicz_and_required_kappa,
     check_conformal_radial_identity,
+    check_throat_and_phi_labels,
     check_golden_bottleneck,
     check_horizon_locations,
     check_disformal_bound_depends_on_phidot,
